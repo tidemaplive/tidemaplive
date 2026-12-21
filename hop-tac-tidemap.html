@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hợp tác cùng Tidemap – Bản đồ sống của mọi phường, xã, đặc khu Việt Nam</title>
+<meta name="description" content="Tidemap mời các phường, xã, đặc khu, nhà trường và doanh nghiệp trên cả nước cùng xây dựng bản đồ phản ánh mọi mặt đời sống xã hội, vì chất lượng sống của người dân.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5/800.css">
+<style>
+/* ===== Toàn bộ style được bọc trong #tm-partner để nhúng vào trang chủ không bị xung đột ===== */
+#tm-partner{
+  --sea:#073B4C; --tide:#118AB2; --foam:#06D6A0; --salt:#F4F8F9;
+  --ink:#0F2F3B; --muted:#557282; --line:#D5E3E8; --white:#fff;
+  --r-lg:20px; --r-md:12px;
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink); background:var(--white); line-height:1.6; font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+#tm-partner *{box-sizing:border-box}
+#tm-partner a{color:inherit}
+#tm-partner img,#tm-partner svg{display:block}
+#tm-partner .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+#tm-partner h1,#tm-partner h2,#tm-partner h3{margin:0;font-weight:800;letter-spacing:-.022em;line-height:1.12}
+#tm-partner h2{font-size:clamp(30px,3.6vw,46px);max-width:18ch}
+#tm-partner h3{font-size:19px;letter-spacing:-.01em}
+#tm-partner p{margin:0}
+#tm-partner .sec{padding:112px 0}
+#tm-partner .sec-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+#tm-partner .sec-head p{color:var(--muted);font-size:18px;max-width:52ch}
+#tm-partner [id]{scroll-margin-top:84px}
+#tm-partner .nav .nav-cta{display:none}
+#tm-partner :focus-visible{outline:3px solid var(--foam);outline-offset:3px;border-radius:6px}
+
+#tm-partner .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font:inherit;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+#tm-partner .btn-foam{background:var(--foam);color:var(--sea)}
+#tm-partner .btn-foam:hover{background:#2fe3b4}
+#tm-partner .btn-line{border-color:rgba(255,255,255,.35);color:#fff}
+#tm-partner .btn-line:hover{border-color:#fff}
+#tm-partner .btn-sea{background:var(--sea);color:#fff}
+#tm-partner .btn-sea:hover{background:#0b4d63}
+
+/* ---------- HEADER ---------- */
+#tm-partner .hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+#tm-partner .hdr.scrolled{border-color:var(--line)}
+#tm-partner .hdr-in{display:flex;align-items:center;gap:32px;height:72px}
+#tm-partner .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+#tm-partner .brand-word{font-weight:800;font-size:21px;letter-spacing:-.03em;color:var(--sea)}
+#tm-partner .brand-by{font-size:12px;color:var(--muted);font-weight:500;margin-left:2px;padding-left:10px;border-left:1px solid var(--line)}
+#tm-partner .nav{display:flex;gap:4px;margin-left:auto}
+#tm-partner .nav a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;color:var(--ink)}
+#tm-partner .nav a:hover{background:var(--salt)}
+#tm-partner .hdr .btn{height:44px;padding:0 20px;font-size:15px}
+#tm-partner .burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;align-items:center;justify-content:center}
+#tm-partner .burger span,#tm-partner .burger span::before,#tm-partner .burger span::after{display:block;width:18px;height:2px;background:var(--sea);border-radius:2px;position:relative;transition:transform .2s}
+#tm-partner .burger span::before,#tm-partner .burger span::after{content:"";position:absolute;left:0}
+#tm-partner .burger span::before{top:-6px}#tm-partner .burger span::after{top:6px}
+#tm-partner .hdr.open .burger span{background:transparent}
+#tm-partner .hdr.open .burger span::before{transform:translateY(6px) rotate(45deg)}
+#tm-partner .hdr.open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- HERO ---------- */
+#tm-partner .hero{position:relative;overflow:hidden;background:var(--sea);color:#fff;padding:96px 0 120px}
+#tm-partner .contours{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#tm-partner .contours g{animation:tm-drift 40s linear infinite alternate}
+@keyframes tm-drift{to{transform:translateX(-60px)}}
+#tm-partner .hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+#tm-partner .hero h1{font-size:clamp(40px,5.6vw,72px);letter-spacing:-.035em;line-height:1.02;max-width:13ch}
+#tm-partner .hero-sub{margin-top:24px;font-size:19px;line-height:1.55;color:#c6dde4;max-width:46ch}
+#tm-partner .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+#tm-partner .aud{margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:#9fc3ce}
+#tm-partner .aud a{color:#fff;text-decoration:underline;text-decoration-color:rgba(6,214,160,.6);text-underline-offset:5px;text-decoration-thickness:2px}
+#tm-partner .aud a:hover{text-decoration-color:var(--foam)}
+
+#tm-partner .tile{position:relative;background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:22px 22px 18px;box-shadow:0 40px 80px -20px rgba(0,20,30,.55)}
+#tm-partner .tile-pin{position:absolute;top:-18px;left:28px;width:36px;height:36px}
+#tm-partner .seg-mini{display:grid;grid-template-columns:repeat(3,1fr);background:var(--salt);border-radius:999px;padding:4px;margin:8px 0 18px}
+#tm-partner .seg-mini button{font:inherit;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--muted);padding:8px 4px;border-radius:999px;cursor:pointer}
+#tm-partner .seg-mini button[aria-pressed="true"]{background:#fff;color:var(--sea);box-shadow:0 1px 3px rgba(7,59,76,.15)}
+#tm-partner .tile-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+#tm-partner .tile-head small{display:block;color:var(--muted);font-size:13px}
+#tm-partner .tile-head b{display:block;font-size:20px;letter-spacing:-.02em}
+#tm-partner .score{position:relative;width:64px;height:64px;flex:none}
+#tm-partner .score svg{transform:rotate(-90deg)}
+#tm-partner .score circle.arc{transition:stroke-dashoffset .8s ease}
+#tm-partner .score span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:19px}
+#tm-partner .rows{list-style:none;margin:0;padding:0}
+#tm-partner .rows li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+#tm-partner .rows .ico{width:34px;height:34px;border-radius:10px;background:var(--salt);display:grid;place-items:center;font-size:17px}
+#tm-partner .rows .t{font-size:14px;line-height:1.3;font-weight:500}
+#tm-partner .rows .t small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+#tm-partner .rows .v{font-weight:800;font-size:15px;color:var(--sea);white-space:nowrap}
+#tm-partner .tile-note{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* ---------- FACTS ---------- */
+#tm-partner .facts{background:var(--salt);border-bottom:1px solid var(--line)}
+#tm-partner .facts-in{display:grid;grid-template-columns:repeat(4,1fr)}
+#tm-partner .fact{padding:36px 28px 32px;border-left:1px solid var(--line)}
+#tm-partner .fact:first-child{border-left:0;padding-left:0}
+#tm-partner .fact b{display:block;font-size:clamp(30px,3vw,40px);font-weight:800;letter-spacing:-.03em;color:var(--sea);line-height:1}
+#tm-partner .fact span{display:block;margin-top:10px;color:var(--muted);font-size:15px;line-height:1.4}
+#tm-partner .facts-src{font-size:12px;color:var(--muted);padding:0 0 20px}
+
+/* ---------- FIELDS (8 lĩnh vực) ---------- */
+#tm-partner .fields{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:2px solid var(--sea)}
+#tm-partner .field{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
+#tm-partner .field .gl{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--salt)}
+#tm-partner .field p{color:var(--muted);font-size:15px;margin-top:4px}
+#tm-partner .field ul{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+#tm-partner .field li{font-size:13px;font-weight:500;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+
+/* ---------- MODEL ---------- */
+#tm-partner .model{background:var(--salt)}
+#tm-partner .model-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+#tm-partner .tri{width:100%;max-width:480px;margin:0 auto}
+#tm-partner .roles{margin-top:36px;display:grid;gap:0;border-top:1px solid var(--line)}
+#tm-partner .role{display:grid;grid-template-columns:160px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+#tm-partner .role b{font-weight:800;color:var(--sea)}
+#tm-partner .role span{color:var(--muted)}
+#tm-partner .legal{margin-top:20px;font-size:14px;color:var(--muted)}
+
+/* ---------- TRACKS ---------- */
+#tm-partner .tabs{display:inline-flex;background:var(--salt);border-radius:999px;padding:5px;gap:4px;margin-bottom:40px;flex-wrap:wrap}
+#tm-partner .tab{font:inherit;font-weight:700;font-size:15px;border:0;background:transparent;color:var(--muted);padding:11px 20px;border-radius:999px;cursor:pointer}
+#tm-partner .tab[aria-selected="true"]{background:var(--sea);color:#fff}
+#tm-partner .panel{display:none}
+#tm-partner .panel.on{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+#tm-partner .get,#tm-partner .give{border-radius:var(--r-lg);padding:32px}
+#tm-partner .get{border:1px solid var(--line)}
+#tm-partner .give{background:var(--sea);color:#fff}
+#tm-partner .get h3,#tm-partner .give h3{margin-bottom:14px}
+#tm-partner .chk{list-style:none;margin:0;padding:0}
+#tm-partner .chk li{position:relative;padding:11px 0 11px 34px;border-top:1px solid var(--line)}
+#tm-partner .give .chk li{border-color:rgba(255,255,255,.14);color:#d3e6eb}
+#tm-partner .chk li::before{content:"";position:absolute;left:2px;top:15px;width:20px;height:20px;border-radius:50%;background:rgba(6,214,160,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.5L14 7.5' fill='none' stroke='%2306B386' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+#tm-partner .give .chk li::before{background-color:rgba(6,214,160,.22)}
+#tm-partner .give .fit{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;color:#9fc3ce}
+#tm-partner .give .btn{margin-top:22px;width:100%}
+
+
+/* ---------- TRACKS: nổi bật ---------- */
+#tm-partner .tracks{background:linear-gradient(180deg,#E3F7F0 0%,#F4F8F9 70%);border-top:1px solid #CDEDE2;border-bottom:1px solid var(--line)}
+#tm-partner .tracks h2{font-size:clamp(34px,4.2vw,54px);max-width:16ch}
+#tm-partner .tracks .sec-head p{color:var(--ink);font-size:19px}
+#tm-partner .tracks .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;background:none;padding:0;border-radius:0;margin-bottom:28px;width:100%}
+#tm-partner .tracks .tab{display:flex;align-items:center;gap:14px;text-align:left;padding:18px 20px;border-radius:16px;background:#fff;border:2px solid transparent;color:var(--ink);box-shadow:0 1px 2px rgba(7,59,76,.08);transition:border-color .15s,box-shadow .15s}
+#tm-partner .tracks .tab:hover{border-color:#BFE6DA}
+#tm-partner .tracks .tab[aria-selected="true"]{background:#fff;color:var(--sea);border-color:var(--sea);box-shadow:0 14px 30px -14px rgba(7,59,76,.45)}
+#tm-partner .tab-ic{width:46px;height:46px;border-radius:12px;background:var(--salt);display:grid;place-items:center;font-size:22px;flex:none}
+#tm-partner .tab[aria-selected="true"] .tab-ic{background:var(--foam)}
+#tm-partner .tab-t{font-size:17px;font-weight:800;line-height:1.25}
+#tm-partner .tab-t small{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:3px}
+#tm-partner .tracks .get{background:#fff;border:0;box-shadow:0 30px 60px -30px rgba(7,59,76,.35);padding:40px}
+#tm-partner .tracks .get h3{font-size:24px;margin-bottom:18px}
+#tm-partner .tracks .get .chk li{font-size:17px;font-weight:500;padding:15px 0 15px 40px}
+#tm-partner .tracks .get .chk li::before{top:17px;width:24px;height:24px;background-size:24px}
+#tm-partner .tracks .give{padding:40px}
+#tm-partner .tracks .give h3{font-size:22px}
+@media (max-width:1020px){#tm-partner .tracks .tabs{grid-template-columns:1fr}}
+@media (max-width:640px){#tm-partner .tracks .get,#tm-partner .tracks .give{padding:26px}#tm-partner .tracks .get .chk li{font-size:16px}}
+
+/* ---------- STORIES ---------- */
+#tm-partner .stories{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+#tm-partner .story{padding-top:22px;border-top:3px solid var(--foam)}
+#tm-partner .story:nth-child(2){border-color:var(--tide)}
+#tm-partner .story:nth-child(3){border-color:#4cc9e8}
+#tm-partner .story:nth-child(4){border-color:var(--sea)}
+#tm-partner .story h3{margin:8px 0 10px}
+#tm-partner .story .who{font-size:14px;color:var(--muted);font-weight:500}
+#tm-partner .story p{color:var(--muted);font-size:15px}
+
+/* ---------- ROADMAP ---------- */
+#tm-partner .road{background:var(--salt)}
+#tm-partner .tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;position:relative}
+#tm-partner .tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:linear-gradient(90deg,var(--foam),var(--tide),var(--sea))}
+#tm-partner .tl li{position:relative;padding-top:52px}
+#tm-partner .tl .dot{position:absolute;top:0;left:0;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--sea);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--sea)}
+#tm-partner .tl .when{font-weight:700;color:var(--tide);font-size:15px}
+#tm-partner .tl h3{margin:6px 0 10px;font-size:22px}
+#tm-partner .tl p{color:var(--muted);max-width:36ch}
+
+/* ---------- JOIN ---------- */
+#tm-partner .join{background:var(--sea);color:#fff;position:relative;overflow:hidden}
+#tm-partner .join-in{display:grid;grid-template-columns:.95fr 1.05fr;gap:64px;align-items:start;position:relative}
+#tm-partner .join h2{max-width:14ch}
+#tm-partner .join-lead{color:#c6dde4;font-size:18px;margin-top:18px;max-width:44ch}
+#tm-partner .about{margin-top:36px;padding-top:28px;border-top:1px solid rgba(255,255,255,.16)}
+#tm-partner .about-head{display:flex;gap:14px;align-items:center}
+#tm-partner .about-head b{display:block;font-size:18px}
+#tm-partner .about-head small{display:block;font-size:13px;color:#9fc3ce}
+#tm-partner .about p{margin-top:14px;color:#c6dde4;font-size:15px}
+#tm-partner .about strong{color:#fff}
+#tm-partner .mods{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+#tm-partner .mods span{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(6,214,160,.14);color:var(--foam)}
+#tm-partner .about .note{font-size:13px;color:#9fc3ce}
+#tm-partner .kv{margin:28px 0 0;display:grid;grid-template-columns:110px 1fr;row-gap:12px;column-gap:16px;font-size:15px}
+#tm-partner .kv dt{color:#9fc3ce}
+#tm-partner .kv dd{margin:0;color:#fff}
+#tm-partner .kv a{color:#fff;text-underline-offset:3px}
+
+#tm-partner form{background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#tm-partner .form-title{grid-column:1/-1;font-size:20px;font-weight:800;letter-spacing:-.02em}
+#tm-partner label{font-size:14px;font-weight:700;display:block}
+#tm-partner .full{grid-column:1/-1}
+#tm-partner input,#tm-partner textarea{width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
+#tm-partner input:focus,#tm-partner textarea:focus{outline:none;border-color:var(--tide);box-shadow:0 0 0 3px rgba(17,138,178,.15)}
+#tm-partner .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px;background:var(--salt);padding:4px;border-radius:12px}
+#tm-partner .seg label{position:relative;font-weight:700}
+#tm-partner .seg input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;margin:0;left:0;top:0}
+#tm-partner .seg span{display:block;text-align:center;padding:10px 6px;border-radius:9px;font-size:14px;cursor:pointer;color:var(--muted)}
+#tm-partner .seg input:checked+span{background:var(--sea);color:#fff}
+#tm-partner .seg input:focus-visible+span{outline:3px solid var(--foam);outline-offset:1px}
+#tm-partner .checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#tm-partner .checks label{font-weight:500;display:flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer}
+#tm-partner .checks label:has(input:checked){border-color:var(--tide);background:rgba(17,138,178,.07)}
+#tm-partner .checks input{width:auto;margin:0;accent-color:var(--tide)}
+#tm-partner .form-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
+#tm-partner .note-s{font-size:12px;color:var(--muted);max-width:34ch}
+#tm-partner .ok{display:none;grid-column:1/-1;padding:14px 16px;border-radius:10px;background:rgba(6,214,160,.12);color:var(--sea);font-weight:700}
+
+/* ---------- FAQ ---------- */
+#tm-partner .faq-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+#tm-partner .faq-in p.lead{color:var(--muted);margin-top:16px;max-width:36ch}
+#tm-partner details{border-top:1px solid var(--line);padding:20px 0}
+#tm-partner details:last-child{border-bottom:1px solid var(--line)}
+#tm-partner summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center}
+#tm-partner summary::-webkit-details-marker{display:none}
+#tm-partner summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--salt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M9 14h10M14 9v10' stroke='%23073B4C' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/28px no-repeat;transition:transform .2s}
+#tm-partner details[open] summary::after{transform:rotate(45deg)}
+#tm-partner details p{margin-top:12px;color:var(--muted);max-width:62ch}
+
+/* ---------- FOOTER ---------- */
+#tm-partner .ftr{background:#05303E;color:#c6dde4;padding:72px 0 28px;font-size:15px}
+#tm-partner .ftr-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12)}
+#tm-partner .ftr .brand-word{color:#fff}
+#tm-partner .ftr .brand-by{border-color:rgba(255,255,255,.2);color:#9fc3ce}
+#tm-partner .ftr-tag{margin-top:16px;max-width:32ch;color:#9fc3ce}
+#tm-partner .ftr h4{margin:0 0 14px;font-size:15px;color:#fff;font-weight:700}
+#tm-partner .ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+#tm-partner .ftr a{text-decoration:none}
+#tm-partner .ftr a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+#tm-partner .ftr address{font-style:normal;display:grid;gap:9px}
+#tm-partner .ftr-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:13px;color:#86aebb}
+
+
+/* ---------- GO TO TOP ---------- */
+#tm-partner .totop{position:fixed;right:24px;bottom:24px;z-index:60;width:52px;height:52px;border-radius:50%;border:2px solid #fff;cursor:pointer;background:var(--sea);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px -10px rgba(7,59,76,.6);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility .2s,background .15s}
+#tm-partner .totop.show{opacity:1;visibility:visible;transform:none}
+#tm-partner .totop:hover{background:var(--tide)}
+#tm-partner .totop svg{width:22px;height:22px}
+@media (max-width:640px){#tm-partner .totop{right:16px;bottom:16px;width:48px;height:48px}}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1020px){
+  #tm-partner .nav,#tm-partner .hdr .btn-cta{display:none}
+  #tm-partner .burger{display:inline-flex}
+  #tm-partner .hdr.open .nav{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:#fff;padding:12px 20px 20px;border-bottom:1px solid var(--line);gap:2px}
+  #tm-partner .hdr.open .nav a{padding:12px 14px}
+  #tm-partner .hdr.open .nav .nav-cta{display:block;margin-top:8px;background:var(--sea);color:#fff;text-align:center;font-weight:700}
+  #tm-partner .hero-in,#tm-partner .model-in,#tm-partner .join-in,#tm-partner .faq-in,#tm-partner .sec-head{grid-template-columns:1fr}
+  #tm-partner .sec-head{gap:16px}
+  #tm-partner .facts-in{grid-template-columns:1fr 1fr}
+  #tm-partner .fact:nth-child(3){border-left:0;padding-left:0}
+  #tm-partner .fact:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  #tm-partner .fields{grid-template-columns:1fr}
+  #tm-partner .panel.on{grid-template-columns:1fr}
+  #tm-partner .stories{grid-template-columns:1fr 1fr}
+  #tm-partner .ftr-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  #tm-partner .wrap{padding:0 20px}
+  #tm-partner .sec{padding:76px 0}
+  #tm-partner .hero{padding:64px 0 80px}
+  #tm-partner .brand-by{display:none}
+  #tm-partner .seg-mini button{font-size:12px;padding:8px 2px}
+  #tm-partner .fact{padding:24px 14px}
+  #tm-partner .fact:nth-child(odd){padding-left:0}
+  #tm-partner .tl{grid-template-columns:1fr;gap:28px}
+  #tm-partner .tl::before{left:15px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--foam),var(--sea))}
+  #tm-partner .tl li{padding:0 0 0 52px}
+  #tm-partner .stories{grid-template-columns:1fr}
+  #tm-partner .role{grid-template-columns:1fr;gap:4px}
+  #tm-partner form{grid-template-columns:1fr;padding:24px}
+  #tm-partner .seg{grid-template-columns:1fr}
+  #tm-partner .get,#tm-partner .give{padding:24px}
+  #tm-partner .ftr-top{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){#tm-partner *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body style="margin:0">
+
+<!-- ===================== BẮT ĐẦU KHỐI NHÚNG: chép từ đây ===================== -->
+<div id="tm-partner">
+
+  <!-- HEADER (bỏ khối này nếu trang chủ đã có header riêng) -->
+  <header class="hdr" id="tm-hdr">
+    <div class="wrap hdr-in">
+      <a class="brand" href="#tm-top" aria-label="Tidemap by OLYM3 – về đầu trang">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#073B4C"/><path d="M17 6.5c-4.4 0-8 3.4-8 7.8 0 5.6 8 13.2 8 13.2s8-7.6 8-13.2c0-4.4-3.6-7.8-8-7.8z" fill="#fff"/><path d="M11.4 15.2c1.9-1.2 3.7-1.2 5.6 0s3.7 1.2 5.6 0" fill="none" stroke="#118AB2" stroke-width="2" stroke-linecap="round"/><path d="M12.4 18.6c1.6-1 3.1-1 4.6 0s3.1 1 4.6 0" fill="none" stroke="#06D6A0" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="brand-word">Tidemap</span><span class="brand-by">by OLYM3</span>
+      </a>
+      <nav class="nav" id="tm-nav" aria-label="Điều hướng trang">
+        <a href="#tm-fields">Lĩnh vực</a>
+        <a href="#tm-model">Mô hình ba nhà</a>
+        <a href="#tm-tracks">Quyền lợi</a>
+        <a href="#tm-road">Lộ trình</a>
+        <a href="#tm-faq">Hỏi đáp</a>
+        <a class="nav-cta" href="#tm-join">Đăng ký hợp tác</a>
+      </nav>
+      <a class="btn btn-sea btn-cta" href="#tm-join">Đăng ký hợp tác</a>
+      <button class="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="tm-nav"><span></span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="tm-top">
+    <svg class="contours" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke-width="1.2"><path d="M-40 31.9 L0 40.0 L40 48.1 L80 54.1 L120 56.5 L160 55.3 L200 51.8 L240 48.1 L280 46.0 L320 46.4 L360 49.0 L400 52.1 L440 53.8 L480 52.4 L520 47.4 L560 39.8 L600 31.5 L640 24.8 L680 21.5 L720 22.0 L760 25.6 L800 30.2 L840 33.8 L880 35.1 L920 34.0 L960 31.4 L1000 29.5 L1040 29.9 L1080 33.7 L1120 40.4 L1160 48.5 L1200 55.7 L1240 59.8 L1280 60.0 L1320 56.7 L1360 51.5 L1400 46.4 L1440 43.4 L1480 43.1" stroke="#06D6A0" stroke-opacity="0.16"/><path d="M-40 90.5 L0 97.5 L40 100.7 L80 100.0 L120 96.3 L160 91.7 L200 88.1 L240 86.7 L280 87.5 L320 89.1 L360 89.7 L400 87.6 L440 82.1 L480 73.9 L520 64.9 L560 57.4 L600 53.4 L640 53.7 L680 57.5 L720 63.1 L760 68.3 L800 71.5 L840 72.2 L880 71.3 L920 70.5 L960 71.7 L1000 75.9 L1040 82.9 L1080 91.4 L1120 98.9 L1160 103.5 L1200 103.8 L1240 100.2 L1280 93.9 L1320 87.4 L1360 82.4 L1400 80.1 L1440 80.1 L1480 80.9" stroke="#118AB2" stroke-opacity="0.22"/><path d="M-40 142.1 L0 141.1 L40 136.6 L80 130.8 L120 125.6 L160 122.6 L200 121.9 L240 122.7 L280 122.9 L320 121.0 L360 116.0 L400 108.4 L440 99.8 L480 92.6 L520 88.8 L560 89.4 L600 93.9 L640 100.6 L680 107.2 L720 112.0 L760 114.2 L800 114.2 L840 113.7 L880 114.6 L920 118.1 L960 124.4 L1000 132.1 L1040 139.1 L1080 143.3 L1120 143.3 L1160 139.0 L1200 131.8 L1240 124.0 L1280 117.6 L1320 113.9 L1360 113.0 L1400 113.4 L1440 113.5 L1480 111.5" stroke="#06D6A0" stroke-opacity="0.28"/><path d="M-40 171.7 L0 165.0 L40 158.9 L80 155.1 L120 154.0 L160 154.9 L200 156.1 L240 155.5 L280 152.2 L320 146.2 L360 139.0 L400 132.8 L440 129.6 L480 130.6 L520 135.4 L560 142.6 L600 149.9 L640 155.2 L680 157.7 L720 157.5 L760 156.2 L800 155.6 L840 157.4 L880 161.9 L920 168.0 L960 174.0 L1000 177.6 L1040 177.3 L1080 172.9 L1120 165.6 L1160 157.5 L1200 150.8 L1240 147.0 L1280 146.3 L1320 147.6 L1360 149.0 L1400 148.8 L1440 146.0 L1480 141.2" stroke="#118AB2" stroke-opacity="0.16"/><path d="M-40 191.6 L0 187.8 L40 187.1 L80 188.9 L120 191.4 L160 192.7 L200 191.5 L240 187.4 L280 181.6 L320 176.3 L360 173.3 L400 174.1 L440 178.7 L480 185.5 L520 192.6 L560 197.7 L600 199.7 L640 198.7 L680 196.0 L720 193.7 L760 193.5 L800 196.0 L840 200.8 L880 205.9 L920 209.3 L960 209.4 L1000 205.6 L1040 199.0 L1080 191.4 L1120 185.2 L1160 181.9 L1200 182.1 L1240 184.6 L1280 187.7 L1320 189.3 L1360 188.4 L1400 184.9 L1440 180.3 L1480 176.7" stroke="#06D6A0" stroke-opacity="0.22"/><path d="M-40 222.3 L0 224.5 L40 228.0 L80 230.6 L120 230.9 L160 228.2 L200 223.4 L240 218.5 L280 215.4 L320 215.8 L360 219.7 L400 226.1 L440 232.9 L480 237.9 L520 239.8 L560 238.3 L600 234.9 L640 231.4 L680 229.8 L720 231.0 L760 234.7 L800 239.3 L840 242.9 L880 243.5 L920 240.5 L960 234.6 L1000 227.6 L1040 221.7 L1080 218.7 L1120 219.1 L1160 222.3 L1200 226.4 L1240 229.3 L1280 229.7 L1320 227.2 L1360 223.1 L1400 219.3 L1440 217.8 L1480 219.7" stroke="#118AB2" stroke-opacity="0.28"/><path d="M-40 262.7 L0 265.9 L40 267.0 L80 265.3 L120 261.3 L160 256.8 L200 253.9 L240 254.2 L280 258.1 L320 264.7 L360 272.0 L400 277.7 L440 280.3 L480 279.5 L520 276.1 L560 272.2 L600 269.7 L640 269.8 L680 272.5 L720 276.6 L760 279.9 L800 280.5 L840 277.7 L880 271.8 L920 264.4 L960 258.0 L1000 254.3 L1040 254.2 L1080 257.3 L1120 261.7 L1160 265.5 L1200 266.9 L1240 265.6 L1280 262.2 L1320 258.8 L1360 257.3 L1400 259.0 L1440 264.0 L1480 271.0" stroke="#06D6A0" stroke-opacity="0.16"/><path d="M-40 299.8 L0 299.3 L40 296.5 L80 293.1 L120 291.0 L160 292.0 L200 296.6 L240 304.0 L280 312.4 L320 319.5 L360 323.4 L400 323.5 L440 320.5 L480 316.2 L520 312.7 L560 311.5 L600 312.8 L640 315.5 L680 317.8 L720 317.7 L760 314.2 L800 307.6 L840 299.4 L880 291.9 L920 287.2 L960 286.3 L1000 289.0 L1040 293.9 L1080 298.6 L1120 301.6 L1160 301.9 L1200 300.1 L1240 297.9 L1280 297.2 L1320 299.4 L1360 304.9 L1400 312.5 L1440 320.1 L1480 325.5" stroke="#118AB2" stroke-opacity="0.22"/><path d="M-40 333.3 L0 331.4 L40 330.4 L80 332.1 L120 337.4 L160 345.5 L200 354.7 L240 362.7 L280 367.4 L320 368.0 L360 364.8 L400 359.8 L440 354.9 L480 351.8 L520 351.2 L560 352.3 L600 353.3 L640 352.5 L680 348.5 L720 341.5 L760 332.8 L800 324.7 L840 319.4 L880 318.3 L920 321.2 L960 326.8 L1000 333.0 L1040 337.8 L1080 340.1 L1120 340.1 L1160 339.3 L1200 339.4 L1240 342.0 L1280 347.7 L1320 355.4 L1360 363.2 L1400 368.9 L1440 370.6 L1480 368.1" stroke="#06D6A0" stroke-opacity="0.28"/><path d="M-40 373.0 L0 374.7 L40 379.5 L80 387.1 L120 396.0 L160 403.8 L200 408.3 L240 408.6 L280 404.9 L320 398.8 L360 392.5 L400 387.8 L440 385.7 L480 385.7 L520 386.3 L560 385.6 L600 382.1 L640 375.8 L680 367.9 L720 360.3 L760 355.3 L800 354.5 L840 357.9 L880 364.5 L920 372.0 L960 378.2 L1000 381.9 L1040 383.0 L1080 382.6 L1120 382.6 L1160 384.5 L1200 389.2 L1240 396.0 L1280 403.1 L1320 408.2 L1360 409.6 L1400 406.5 L1440 399.9 L1480 391.6" stroke="#118AB2" stroke-opacity="0.16"/><path d="M-40 419.9 L0 425.9 L40 433.3 L80 440.1 L120 444.0 L160 443.8 L200 439.7 L240 433.0 L280 425.9 L320 420.6 L360 418.0 L400 418.1 L440 419.4 L480 420.0 L520 418.2 L560 413.7 L600 407.3 L640 400.8 L680 396.6 L720 396.1 L760 399.8 L800 406.6 L840 414.5 L880 421.2 L920 425.2 L960 426.1 L1000 425.0 L1040 423.6 L1080 423.9 L1120 426.7 L1160 431.8 L1200 437.7 L1240 442.1 L1280 443.2 L1320 440.1 L1360 433.5 L1400 425.2 L1440 417.4 L1480 412.0" stroke="#06D6A0" stroke-opacity="0.22"/><path d="M-40 467.4 L0 473.1 L40 476.6 L80 476.4 L120 472.4 L160 465.9 L200 459.0 L240 453.7 L280 451.5 L320 452.3 L360 454.8 L400 457.1 L440 457.4 L480 454.8 L520 450.0 L560 444.5 L600 440.6 L640 440.0 L680 443.2 L720 449.5 L760 456.9 L800 463.2 L840 466.7 L880 466.9 L920 464.7 L960 461.7 L1000 460.1 L1040 461.0 L1080 464.6 L1120 469.4 L1160 473.5 L1200 474.9 L1240 472.6 L1280 466.9 L1320 459.3 L1360 452.2 L1400 447.5 L1440 446.2 L1480 448.0" stroke="#118AB2" stroke-opacity="0.28"/><path d="M-40 510.7 L0 510.9 L40 507.3 L80 501.2 L120 494.4 L160 489.2 L200 487.1 L240 488.2 L280 491.4 L320 494.9 L360 496.6 L400 495.4 L440 491.7 L480 486.8 L520 482.9 L560 481.8 L600 484.4 L640 490.0 L680 497.0 L720 503.1 L760 506.4 L800 506.3 L840 503.5 L880 499.5 L920 496.6 L960 496.2 L1000 498.6 L1040 502.8 L1080 506.9 L1120 508.9 L1160 507.4 L1200 502.6 L1240 495.7 L1280 489.0 L1320 484.6 L1360 483.6 L1400 485.9 L1440 490.0 L1480 494.0" stroke="#06D6A0" stroke-opacity="0.16"/><path d="M-40 545.2 L0 538.9 L40 531.6 L80 525.6 L120 522.6 L160 523.1 L200 526.1 L240 529.9 L280 532.3 L320 532.2 L360 529.4 L400 525.3 L440 521.6 L480 520.5 L520 523.0 L560 528.7 L600 536.0 L640 542.7 L680 546.8 L720 547.3 L760 544.7 L800 540.5 L840 536.8 L880 535.3 L920 536.7 L960 540.1 L1000 543.7 L1040 545.6 L1080 544.2 L1120 539.5 L1160 532.6 L1200 525.5 L1240 520.5 L1280 518.9 L1320 520.9 L1360 525.2 L1400 529.9 L1440 532.8 L1480 533.0" stroke="#118AB2" stroke-opacity="0.22"/></g>
+    </svg>
+    <div class="wrap hero-in">
+      <div>
+        <h1>Bản đồ sống của mọi phường, xã, đặc khu Việt Nam</h1>
+        <p class="hero-sub">Tidemap đưa mọi mặt đời sống lên một bản đồ – dịch vụ công, việc làm, trường học, trạm y tế, lễ hội làng – để người dân ở phố thị, vùng quê hay hải đảo đều tìm được điều tốt đẹp quanh mình.</p>
+        <div class="hero-cta">
+          <a class="btn btn-foam" href="#tm-join">Đăng ký hợp tác</a>
+          <a class="btn btn-line" href="#tm-tracks">Xem quyền lợi</a>
+        </div>
+        <div class="aud">Bạn là
+          <a href="#tm-tracks" data-go="ward">phường, xã, đặc khu</a>
+          <a href="#tm-tracks" data-go="school">nhà trường</a>
+          <a href="#tm-tracks" data-go="biz">doanh nghiệp</a>
+        </div>
+      </div>
+
+      <div class="tile">
+        <svg class="tile-pin" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2C11 2 5.5 7.3 5.5 14.2 5.5 23 18 34 18 34s12.5-11 12.5-19.8C30.5 7.3 25 2 18 2z" fill="#06D6A0"/><circle cx="18" cy="14" r="5" fill="#073B4C"/></svg>
+        <div class="seg-mini" role="group" aria-label="Chọn loại địa bàn minh họa">
+          <button type="button" data-p="0" aria-pressed="true">Phường đô thị</button>
+          <button type="button" data-p="1" aria-pressed="false">Xã nông thôn</button>
+          <button type="button" data-p="2" aria-pressed="false">Đặc khu biển đảo</button>
+        </div>
+        <div class="tile-head">
+          <div><small>Hôm nay quanh bạn</small><b id="tm-prof-title">Phường đô thị</b></div>
+          <div class="score" title="Chỉ số sống tốt (minh họa)">
+            <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#E6F0F3" stroke-width="6"/><circle class="arc" id="tm-arc" cx="32" cy="32" r="28" fill="none" stroke="#06D6A0" stroke-width="6" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg>
+            <span id="tm-score">82</span>
+          </div>
+        </div>
+        <ul class="rows" id="tm-rows"></ul>
+        <p class="tile-note">Minh họa giao diện. Vòng tròn là chỉ số sống tốt của địa bàn.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <section class="facts" aria-label="Bối cảnh">
+    <div class="wrap">
+      <div class="facts-in">
+        <div class="fact"><b>102,3 triệu</b><span>người dân Việt Nam</span></div>
+        <div class="fact"><b>34</b><span>tỉnh, thành phố</span></div>
+        <div class="fact"><b>3.321</b><span>phường, xã, đặc khu, mỗi nơi một trang sống</span></div>
+        <div class="fact"><b>61%</b><span>dân số ở nông thôn, nơi thông tin còn thiếu nhất</span></div>
+      </div>
+      <p class="facts-src">Nguồn: Cục Thống kê (dân số 2025); Ủy ban Thường vụ Quốc hội (sắp xếp đơn vị hành chính 2025).</p>
+    </div>
+  </section>
+
+  <!-- FIELDS -->
+  <section class="sec" id="tm-fields">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Tám lĩnh vực, trọn vẹn đời sống</h2>
+        <p>Tidemap kết nối bản đồ số, dữ liệu của địa phương, dữ liệu mở và đóng góp của cộng đồng, rồi sắp xếp theo từng phường, xã, đặc khu để ai cũng tìm được thông tin nơi mình sống.</p>
+      </div>
+      <div class="fields">
+        <div class="field"><span class="gl" aria-hidden="true">🏛</span><div><h3>Hành chính &amp; dịch vụ công</h3><p>Chính quyền gần dân hơn.</p><ul><li>Trụ sở, giờ làm việc</li><li>Thủ tục, thông báo</li><li>Ý kiến người dân</li></ul></div></div>
+        <div class="field"><span class="gl" aria-hidden="true">💼</span><div><h3>Kinh tế &amp; việc làm</h3><p>Cơ hội ở ngay quê mình.</p><ul><li>Việc làm, khu công nghiệp</li><li>Chợ, giá nông sản, OCOP</li><li>Làng nghề, hợp tác xã</li></ul></div></div>
+        <div class="field"><span class="gl" aria-hidden="true">🏙</span><div><h3>Đô thị, nông thôn &amp; hạ tầng</h3><p>Nơi mình sống đang đổi thay.</p><ul><li>Quy hoạch, dự án</li><li>Xe buýt, bến phà</li><li>Điện, nước, sóng di động</li></ul></div></div>
+        <div class="field"><span class="gl" aria-hidden="true">🎭</span><div><h3>Văn hóa, lễ hội &amp; du lịch</h3><p>Bản sắc riêng của mỗi vùng đất.</p><ul><li>Lễ hội, phiên chợ</li><li>Di tích, đình chùa, bảo tàng</li><li>Ẩm thực, homestay</li></ul></div></div>
+        <div class="field"><span class="gl" aria-hidden="true">🎓</span><div><h3>Giáo dục</h3><p>Học tập suốt đời, ở mọi nơi.</p><ul><li>Trường học, tuyển sinh</li><li>Thư viện, học tập cộng đồng</li><li>Học nghề, học bổng</li></ul></div></div>
+        <div class="field"><span class="gl" aria-hidden="true">🏥</span><div><h3>Y tế &amp; an sinh xã hội</h3><p>Không ai bị bỏ lại phía sau.</p><ul><li>Trạm y tế, nhà thuốc</li><li>Chính sách người cao tuổi, khuyết tật</li><li>Điểm hỗ trợ, thiện nguyện</li></ul></div></div>
+        <div class="field"><span class="gl" aria-hidden="true">🌤</span><div><h3>Môi trường &amp; thiên tai</h3><p>Chủ động trước thời tiết.</p><ul><li>Thời tiết, lịch thời vụ</li><li>Bão, lũ, triều, sạt lở</li><li>Rác thải, nước sạch</li></ul></div></div>
+        <div class="field"><span class="gl" aria-hidden="true">🤝</span><div><h3>An toàn &amp; cộng đồng</h3><p>Xóm giềng gắn kết, bình yên.</p><ul><li>PCCC, cứu hộ</li><li>Nhà văn hóa, sân chơi</li><li>Hoạt động thôn, ấp, tổ dân phố</li></ul></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODEL -->
+  <section class="sec model" id="tm-model">
+    <div class="wrap model-in">
+      <svg class="tri" viewBox="-10 -10 480 440" role="img" aria-label="Sơ đồ mô hình ba nhà: Nhà nước, Nhà trường, Doanh nghiệp cùng hướng về người dân">
+        <path d="M230 70 L80 330 L380 330 Z" stroke="#118AB2" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>
+        <circle cx="230" cy="232" r="66" fill="#06D6A0"/>
+        <text x="230" y="228" text-anchor="middle" fill="#073B4C" font-size="18" font-weight="800">Người dân</text>
+        <text x="230" y="250" text-anchor="middle" fill="#073B4C" font-size="12" font-weight="500">sống tốt hơn</text>
+        <g text-anchor="middle" font-weight="800" font-size="16">
+          <circle cx="230" cy="70" r="66" fill="#073B4C"/><text x="230" y="76" fill="#fff">Nhà nước</text>
+          <circle cx="80" cy="330" r="66" fill="#073B4C"/><text x="80" y="336" fill="#fff">Nhà trường</text>
+          <circle cx="380" cy="330" r="66" fill="#073B4C"/><text x="380" y="336" fill="#fff">Doanh nghiệp</text>
+        </g>
+      </svg>
+      <div>
+        <h2>Ba nhà cùng làm, người dân hưởng lợi</h2>
+        <div class="roles">
+          <div class="role"><b>Nhà nước</b><span>Chính quyền cấp xã và cơ quan quản lý định hướng nhu cầu, xác thực thông tin, tạo điều kiện kết nối dữ liệu.</span></div>
+          <div class="role"><b>Nhà trường</b><span>Trường đại học ở mọi vùng miền nghiên cứu, đào tạo và đưa sinh viên về với địa phương.</span></div>
+          <div class="role"><b>Doanh nghiệp</b><span>OLYM3 xây dựng, vận hành Tidemap và chia sẻ ngược dữ liệu giúp chính quyền hoạch định tốt hơn.</span></div>
+        </div>
+        <p class="legal">Hợp tác theo thỏa thuận khung, tuân thủ Luật Dữ liệu, Luật Bảo vệ dữ liệu cá nhân và Luật Khoa học, công nghệ và đổi mới sáng tạo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKS -->
+  <section class="sec tracks" id="tm-tracks">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Đối tác nhận được gì khi tham gia</h2>
+        <p>Chọn nhóm của bạn để xem quyền lợi và những việc cần cùng làm.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Nhóm đối tác">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="tm-p-ward" id="tm-t-ward" data-k="ward"><span class="tab-ic" aria-hidden="true">🏛</span><span class="tab-t">Phường, xã, đặc khu<small>Chính quyền cơ sở</small></span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tm-p-school" id="tm-t-school" data-k="school"><span class="tab-ic" aria-hidden="true">🎓</span><span class="tab-t">Nhà trường<small>Đại học, cao đẳng, viện</small></span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tm-p-biz" id="tm-t-biz" data-k="biz"><span class="tab-ic" aria-hidden="true">🏢</span><span class="tab-t">Doanh nghiệp<small>Khu công nghiệp, dịch vụ, tài trợ</small></span></button>
+      </div>
+
+      <div class="panel on" role="tabpanel" id="tm-p-ward" aria-labelledby="tm-t-ward">
+        <div class="get"><h3>Địa phương nhận được</h3><ul class="chk">
+          <li>Trang sống riêng: dịch vụ công, trường, trạm y tế, chợ, lễ hội, di tích, điểm du lịch</li>
+          <li>Kênh đưa thông báo, lịch sự kiện, cảnh báo thời tiết – thiên tai đến từng người dân</li>
+          <li>Ý kiến, phản ánh của người dân hiện trên bản đồ để xử lý kịp thời</li>
+          <li>Quảng bá sản phẩm OCOP, làng nghề, du lịch cộng đồng</li>
+          <li>Báo cáo chỉ số chất lượng sống cấp xã phục vụ điều hành và thu hút đầu tư</li>
+        </ul></div>
+        <div class="give"><h3>Địa phương cùng làm</h3><ul class="chk">
+          <li>Cử 01 cán bộ đầu mối</li>
+          <li>Xác nhận thông tin trụ sở, trường, trạm y tế</li>
+          <li>Chia sẻ lịch lễ hội, điểm văn hóa, sản phẩm địa phương</li>
+          <li>Giới thiệu Tidemap qua loa truyền thanh, nhóm Zalo, thôn, ấp</li>
+        </ul>
+        <p class="fit">Mở cho cả 3.321 phường, xã, đặc khu, từ trung tâm đô thị đến vùng sâu, biên giới, hải đảo.</p>
+        <a class="btn btn-foam" href="#tm-join" data-pick="ward">Đăng ký cho địa phương</a></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="tm-p-school" aria-labelledby="tm-t-school" hidden>
+        <div class="get"><h3>Nhà trường nhận được</h3><ul class="chk">
+          <li>Bài toán thực tế về chính quyền số, đô thị thông minh, nông thôn mới, văn hóa số</li>
+          <li>Chỗ thực tập, học kỳ doanh nghiệp, cơ hội việc làm cho sinh viên</li>
+          <li>Học bổng Tidemap và cuộc thi “Sống tốt Việt Nam” hằng năm</li>
+          <li>Cùng nghiên cứu bộ chỉ số chất lượng sống cấp xã, công bố khoa học chung</li>
+          <li>Sinh viên làm “đại sứ quê hương”, số hóa văn hóa, di sản, sản phẩm quê mình</li>
+        </ul></div>
+        <div class="give"><h3>Nhà trường cùng làm</h3><ul class="chk">
+          <li>Giảng viên hướng dẫn, chủ trì đề tài</li>
+          <li>Giới thiệu sinh viên thực tập, tình nguyện theo vùng</li>
+          <li>Kết nối các địa phương nơi trường đặt cơ sở</li>
+          <li>Đồng tổ chức cuộc thi, khởi nghiệp</li>
+        </ul>
+        <p class="fit">Phù hợp ngành CNTT, AI, viễn thông, quy hoạch, nông nghiệp, du lịch, văn hóa, công tác xã hội, kinh tế.</p>
+        <a class="btn btn-foam" href="#tm-join" data-pick="school">Đăng ký cho nhà trường</a></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="tm-p-biz" aria-labelledby="tm-t-biz" hidden>
+        <div class="get"><h3>Doanh nghiệp nhận được</h3><ul class="chk">
+          <li>Hiện diện trên trang sống của từng địa phương: tuyển dụng, dịch vụ, điểm bán, điểm du lịch</li>
+          <li>Trang giới thiệu khu công nghiệp, vùng nguyên liệu, hợp tác xã</li>
+          <li>Báo cáo vị trí: dân cư, hạ tầng, tiện ích, rủi ro thiên tai theo xã, phường</li>
+          <li>API và widget dữ liệu đời sống cho ứng dụng của bạn</li>
+          <li>Tài trợ thư viện, sân chơi, học bổng, sự kiện văn hóa mang tên doanh nghiệp</li>
+        </ul></div>
+        <div class="give"><h3>Doanh nghiệp cùng làm</h3><ul class="chk">
+          <li>Chia sẻ thông tin dịch vụ, tuyển dụng, sản phẩm</li>
+          <li>Tài trợ chương trình cộng đồng, học bổng, cuộc thi</li>
+          <li>Đặt hàng giải pháp, cùng phát triển sản phẩm dữ liệu</li>
+        </ul>
+        <p class="fit">Phù hợp khu công nghiệp, nông nghiệp, du lịch, bán lẻ, ngân hàng, bảo hiểm, logistics, viễn thông.</p>
+        <a class="btn btn-foam" href="#tm-join" data-pick="biz">Đăng ký cho doanh nghiệp</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Một ngày với Tidemap, khắp mọi miền</h2>
+        <p>Những tình huống nhỏ mà Tidemap hướng tới, ở bốn kiểu địa bàn khác nhau.</p>
+      </div>
+      <div class="stories">
+        <article class="story"><div class="who">Chị Lan, phường đô thị</div><h3>Cuối tuần có gì gần nhà?</h3><p>Thấy phường có triển lãm ảnh và chợ phiên, cả nhà đi bộ mười phút là tới, rồi ghé công viên cho bé chơi.</p></article>
+        <article class="story"><div class="who">Bác Hòa, xã nông thôn</div><h3>Biết giá trước khi bán</h3><p>Xem giá lúa ở chợ đầu mối, dự báo mưa tuần tới để chọn ngày thu hoạch; đưa sản phẩm OCOP của hợp tác xã lên bản đồ.</p></article>
+        <article class="story"><div class="who">Anh Minh, đặc khu biển đảo</div><h3>Ra khơi an tâm</h3><p>Theo dõi gió, sóng, lịch tàu khách; homestay của gia đình xuất hiện trên bản đồ du lịch của đặc khu.</p></article>
+        <article class="story"><div class="who">Cán bộ UBND xã</div><h3>Gần dân, hiểu dân</h3><p>Gửi thông báo đến từng thôn, xem phản ánh trên bản đồ, theo dõi chỉ số sống tốt của xã theo quý.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="sec road" id="tm-road">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Từ những địa phương đầu tiên đến cả nước</h2>
+        <p>Lộ trình dự kiến, điều chỉnh theo số địa phương và đối tác tham gia.</p>
+      </div>
+      <ol class="tl">
+        <li><span class="dot">1</span><div class="when">Năm 2027</div><h3>Những trang sống đầu tiên</h3><p>Thí điểm tại TP.HCM và các tỉnh, thành đăng ký đợt đầu, đủ cả phường đô thị, xã nông thôn, đặc khu biển đảo.</p></li>
+        <li><span class="dot">2</span><div class="when">Năm 2028</div><h3>Phủ 34 tỉnh, thành phố</h3><p>Mỗi phường, xã, đặc khu có trang sống riêng; mạng lưới trường đại học và sinh viên tình nguyện ở mọi vùng.</p></li>
+        <li><span class="dot">3</span><div class="when">Năm 2029</div><h3>Chỉ số sống tốt cấp xã</h3><p>Bộ chỉ số chất lượng sống cho 3.321 đơn vị, giúp chính quyền hoạch định và người dân chọn nơi sống, làm việc.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section class="sec join" id="tm-join">
+    <svg class="contours" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="opacity:.45">
+      <g fill="none" stroke-width="1.2"><path d="M-40 31.9 L0 40.0 L40 48.1 L80 54.1 L120 56.5 L160 55.3 L200 51.8 L240 48.1 L280 46.0 L320 46.4 L360 49.0 L400 52.1 L440 53.8 L480 52.4 L520 47.4 L560 39.8 L600 31.5 L640 24.8 L680 21.5 L720 22.0 L760 25.6 L800 30.2 L840 33.8 L880 35.1 L920 34.0 L960 31.4 L1000 29.5 L1040 29.9 L1080 33.7 L1120 40.4 L1160 48.5 L1200 55.7 L1240 59.8 L1280 60.0 L1320 56.7 L1360 51.5 L1400 46.4 L1440 43.4 L1480 43.1" stroke="#06D6A0" stroke-opacity="0.08"/><path d="M-40 142.1 L0 141.1 L40 136.6 L80 130.8 L120 125.6 L160 122.6 L200 121.9 L240 122.7 L280 122.9 L320 121.0 L360 116.0 L400 108.4 L440 99.8 L480 92.6 L520 88.8 L560 89.4 L600 93.9 L640 100.6 L680 107.2 L720 112.0 L760 114.2 L800 114.2 L840 113.7 L880 114.6 L920 118.1 L960 124.4 L1000 132.1 L1040 139.1 L1080 143.3 L1120 143.3 L1160 139.0 L1200 131.8 L1240 124.0 L1280 117.6 L1320 113.9 L1360 113.0 L1400 113.4 L1440 113.5 L1480 111.5" stroke="#06D6A0" stroke-opacity="0.08"/><path d="M-40 191.6 L0 187.8 L40 187.1 L80 188.9 L120 191.4 L160 192.7 L200 191.5 L240 187.4 L280 181.6 L320 176.3 L360 173.3 L400 174.1 L440 178.7 L480 185.5 L520 192.6 L560 197.7 L600 199.7 L640 198.7 L680 196.0 L720 193.7 L760 193.5 L800 196.0 L840 200.8 L880 205.9 L920 209.3 L960 209.4 L1000 205.6 L1040 199.0 L1080 191.4 L1120 185.2 L1160 181.9 L1200 182.1 L1240 184.6 L1280 187.7 L1320 189.3 L1360 188.4 L1400 184.9 L1440 180.3 L1480 176.7" stroke="#06D6A0" stroke-opacity="0.08"/><path d="M-40 262.7 L0 265.9 L40 267.0 L80 265.3 L120 261.3 L160 256.8 L200 253.9 L240 254.2 L280 258.1 L320 264.7 L360 272.0 L400 277.7 L440 280.3 L480 279.5 L520 276.1 L560 272.2 L600 269.7 L640 269.8 L680 272.5 L720 276.6 L760 279.9 L800 280.5 L840 277.7 L880 271.8 L920 264.4 L960 258.0 L1000 254.3 L1040 254.2 L1080 257.3 L1120 261.7 L1160 265.5 L1200 266.9 L1240 265.6 L1280 262.2 L1320 258.8 L1360 257.3 L1400 259.0 L1440 264.0 L1480 271.0" stroke="#06D6A0" stroke-opacity="0.08"/><path d="M-40 333.3 L0 331.4 L40 330.4 L80 332.1 L120 337.4 L160 345.5 L200 354.7 L240 362.7 L280 367.4 L320 368.0 L360 364.8 L400 359.8 L440 354.9 L480 351.8 L520 351.2 L560 352.3 L600 353.3 L640 352.5 L680 348.5 L720 341.5 L760 332.8 L800 324.7 L840 319.4 L880 318.3 L920 321.2 L960 326.8 L1000 333.0 L1040 337.8 L1080 340.1 L1120 340.1 L1160 339.3 L1200 339.4 L1240 342.0 L1280 347.7 L1320 355.4 L1360 363.2 L1400 368.9 L1440 370.6 L1480 368.1" stroke="#06D6A0" stroke-opacity="0.08"/><path d="M-40 419.9 L0 425.9 L40 433.3 L80 440.1 L120 444.0 L160 443.8 L200 439.7 L240 433.0 L280 425.9 L320 420.6 L360 418.0 L400 418.1 L440 419.4 L480 420.0 L520 418.2 L560 413.7 L600 407.3 L640 400.8 L680 396.6 L720 396.1 L760 399.8 L800 406.6 L840 414.5 L880 421.2 L920 425.2 L960 426.1 L1000 425.0 L1040 423.6 L1080 423.9 L1120 426.7 L1160 431.8 L1200 437.7 L1240 442.1 L1280 443.2 L1320 440.1 L1360 433.5 L1400 425.2 L1440 417.4 L1480 412.0" stroke="#06D6A0" stroke-opacity="0.08"/><path d="M-40 510.7 L0 510.9 L40 507.3 L80 501.2 L120 494.4 L160 489.2 L200 487.1 L240 488.2 L280 491.4 L320 494.9 L360 496.6 L400 495.4 L440 491.7 L480 486.8 L520 482.9 L560 481.8 L600 484.4 L640 490.0 L680 497.0 L720 503.1 L760 506.4 L800 506.3 L840 503.5 L880 499.5 L920 496.6 L960 496.2 L1000 498.6 L1040 502.8 L1080 506.9 L1120 508.9 L1160 507.4 L1200 502.6 L1240 495.7 L1280 489.0 L1320 484.6 L1360 483.6 L1400 485.9 L1440 490.0 L1480 494.0" stroke="#06D6A0" stroke-opacity="0.08"/></g>
+    </svg>
+    <div class="wrap join-in">
+      <div>
+        <h2>Bắt đầu bằng một cuộc trao đổi 30 phút</h2>
+        <p class="join-lead">Để lại thông tin, đội ngũ OLYM3 sẽ liên hệ trong 2 ngày làm việc để giới thiệu chi tiết và gửi hồ sơ hợp tác phù hợp.</p>
+        <div class="about">
+          <div class="about-head">
+            <svg width="44" height="44" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#06D6A0"/><path d="M17 6.5c-4.4 0-8 3.4-8 7.8 0 5.6 8 13.2 8 13.2s8-7.6 8-13.2c0-4.4-3.6-7.8-8-7.8z" fill="#073B4C"/><path d="M11.4 15.2c1.9-1.2 3.7-1.2 5.6 0s3.7 1.2 5.6 0" fill="none" stroke="#06D6A0" stroke-width="2" stroke-linecap="round"/></svg>
+            <div><b>Công ty TNHH OLYM3</b><small>Thành lập 11/07/2024 tại TP. Hồ Chí Minh</small></div>
+          </div>
+          <p>OLYM3 phát triển <strong>Tidemap – Living Atlas</strong>, nền tảng dữ liệu kinh tế – xã hội đa đơn vị cho chính quyền cơ sở. Dữ liệu đi từ ứng dụng thu thập thực địa đến cơ sở dữ liệu không gian, bản đồ số và bảng điều hành, để mỗi địa phương biết rõ từng góc nơi mình sống.</p>
+          <div class="mods"><span>Tidemap Thực địa</span><span>Tidemap Dữ liệu</span><span>Tidemap Bản đồ</span><span>Tidemap Điều hành</span></div>
+          <p class="note">Đang mở thí điểm cho phường, xã và đặc khu. Dữ liệu thuộc về địa phương, lưu trữ tại Việt Nam, xuất được ở định dạng mở.</p>
+        </div>
+        <dl class="kv">
+          <dt>Mã số thuế</dt><dd>0318561374</dd>
+          <dt>Trụ sở</dt><dd>L18-11-13, Tầng 18, Tòa nhà Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Sài Gòn, TP. Hồ Chí Minh</dd>
+          <dt>Email</dt><dd><a id="tm-mail-show" href="mailto:contact@olym3.com">contact@olym3.com</a></dd>
+          <dt>Website</dt><dd><a href="https://www.olym3.com" target="_blank" rel="noopener">olym3.com</a>, <a href="https://tidemap.live" target="_blank" rel="noopener">tidemap.live</a></dd>
+        </dl>
+      </div>
+
+      <form id="tm-form" novalidate>
+        <div class="form-title">Đăng ký hợp tác</div>
+        <div class="full">
+          <label id="tm-type-l">Bạn đại diện cho</label>
+          <div class="seg" role="radiogroup" aria-labelledby="tm-type-l">
+            <label><input type="radio" name="type" value="Phường/xã/đặc khu" data-k="ward" checked><span>Phường, xã, đặc khu</span></label>
+            <label><input type="radio" name="type" value="Nhà trường" data-k="school"><span>Nhà trường</span></label>
+            <label><input type="radio" name="type" value="Doanh nghiệp" data-k="biz"><span>Doanh nghiệp</span></label>
+          </div>
+        </div>
+        <label class="full">Tên đơn vị *<input name="org" required placeholder="VD: UBND xã …" autocomplete="organization"></label>
+        <label>Tỉnh, thành phố *<input name="province" required list="tm-provinces" placeholder="Chọn hoặc nhập"></label>
+        <label>Người liên hệ *<input name="name" required autocomplete="name"></label>
+        <label>Chức vụ<input name="role" autocomplete="organization-title"></label>
+        <label>Email *<input name="email" type="email" required autocomplete="email"></label>
+        <label class="full">Điện thoại<input name="phone" type="tel" autocomplete="tel"></label>
+        <datalist id="tm-provinces"></datalist>
+        <div class="full">
+          <label>Quan tâm đến</label>
+          <div class="checks" id="tm-interests"></div>
+        </div>
+        <label class="full">Lời nhắn<textarea name="msg" rows="3" placeholder="Địa bàn, mong muốn hoặc ý tưởng hợp tác"></textarea></label>
+        <div class="form-foot">
+          <span class="note-s">Thông tin chỉ dùng để liên hệ hợp tác, theo Luật Bảo vệ dữ liệu cá nhân.</span>
+          <button class="btn btn-sea" type="submit">Gửi đăng ký</button>
+        </div>
+        <div class="ok" id="tm-ok" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="tm-faq">
+    <div class="wrap faq-in">
+      <div>
+        <h2>Câu hỏi thường gặp</h2>
+        <p class="lead">Chưa thấy câu trả lời bạn cần? Gửi email tới <a href="mailto:contact@olym3.com">contact@olym3.com</a>.</p>
+      </div>
+      <div>
+        <details><summary>Phường, xã, đặc khu có phải chi ngân sách không?</summary><p>Hợp tác triển khai theo thỏa thuận khung, không làm phát sinh nghĩa vụ ngân sách. Các nội dung có kinh phí (nếu có) được thống nhất riêng theo quy định.</p></details>
+        <details><summary>Xã vùng sâu, vùng xa, mạng yếu có dùng được không?</summary><p>Tidemap được thiết kế nhẹ, chạy trên điện thoại phổ thông và trình duyệt; thông báo quan trọng có thể gửi qua Zalo, tin nhắn và loa truyền thanh của xã.</p></details>
+        <details><summary>Địa phương ít dữ liệu có tham gia được không?</summary><p>Được. Chỉ cần thông tin cơ bản như trụ sở, trường, trạm y tế, chợ, lễ hội; Tidemap và sinh viên tình nguyện sẽ cùng địa phương bổ sung dần.</p></details>
+        <details><summary>Dữ liệu của Nhà nước được sử dụng thế nào?</summary><p>Chỉ dùng đúng mục đích, phạm vi được cơ quan quản lý chấp thuận; không chuyển giao cho bên thứ ba; ghi rõ nguồn trên bản đồ. Dữ liệu do Tidemap thu thập được chia sẻ ngược cho chính quyền.</p></details>
+        <details><summary>Ý kiến và hình ảnh của người dân có được bảo vệ?</summary><p>Có. Vị trí chỉ thu thập khi người dùng đồng ý; khuôn mặt và biển số xe được làm mờ tự động; dữ liệu cá nhân được xử lý theo Luật Bảo vệ dữ liệu cá nhân năm 2025.</p></details>
+        <details><summary>Tidemap còn cảnh báo triều cường, thiên tai không?</summary><p>Có. Cảnh báo bão, lũ, triều cường, sạt lở thuộc lĩnh vực Môi trường &amp; thiên tai, bên cạnh thời tiết, không khí và lịch thời vụ.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (bỏ khối này nếu trang chủ đã có footer riêng) -->
+  <footer class="ftr">
+    <div class="wrap">
+      <div class="ftr-top">
+        <div>
+          <a class="brand" href="#tm-top" aria-label="Tidemap by OLYM3 – về đầu trang">
+            <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#06D6A0"/><path d="M17 6.5c-4.4 0-8 3.4-8 7.8 0 5.6 8 13.2 8 13.2s8-7.6 8-13.2c0-4.4-3.6-7.8-8-7.8z" fill="#073B4C"/><path d="M11.4 15.2c1.9-1.2 3.7-1.2 5.6 0s3.7 1.2 5.6 0" fill="none" stroke="#06D6A0" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="brand-word">Tidemap</span><span class="brand-by">by OLYM3</span>
+          </a>
+          <p class="ftr-tag">Bản đồ sống của mọi phường, xã, đặc khu Việt Nam.</p>
+        </div>
+        <div>
+          <h4>Sản phẩm</h4>
+          <ul><li>Tidemap Thực địa</li><li>Tidemap Dữ liệu</li><li>Tidemap Bản đồ</li><li>Tidemap Điều hành</li></ul>
+        </div>
+        <div>
+          <h4>Hợp tác</h4>
+          <ul><li><a href="#tm-tracks" data-go="ward">Phường, xã, đặc khu</a></li><li><a href="#tm-tracks" data-go="school">Nhà trường</a></li><li><a href="#tm-tracks" data-go="biz">Doanh nghiệp</a></li><li><a href="#tm-faq">Hỏi đáp</a></li></ul>
+        </div>
+        <div>
+          <h4>Công ty TNHH OLYM3</h4>
+          <address>
+            <span>Mã số thuế 0318561374</span>
+            <span>L18-11-13, Tầng 18, Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Sài Gòn, TP. Hồ Chí Minh</span>
+            <a href="mailto:contact@olym3.com">contact@olym3.com</a>
+          </address>
+        </div>
+      </div>
+      <div class="ftr-bot">
+        <span>© 2026 Công ty TNHH OLYM3. Tidemap là thương hiệu của OLYM3.</span>
+        <span><a href="https://www.olym3.com" target="_blank" rel="noopener">olym3.com</a>&nbsp;&nbsp;/&nbsp;&nbsp;<a href="https://tidemap.live" target="_blank" rel="noopener">tidemap.live</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="totop" id="tm-totop" type="button" aria-label="Lên đầu trang" title="Lên đầu trang">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+</div>
+
+<script>
+(function(){
+  /* ===================== CẤU HÌNH GOOGLE FORM =====================
+     Link điền sẵn của Google Form (đã gắn từ khóa LOAI, DONVI, TINH, TEN, CHUCVU, EMAIL, SDT, QUANTAM, LOINHAN).
+     Để trống → nút "Gửi đăng ký" mở email soạn sẵn gửi tới EMAIL. */
+  var GOOGLE_FORM_PREFILL_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdS_0mwJqNokeckXk07gkhSYOa8M_gPwz9z62CLOA_vJPym2A/viewform?usp=pp_url&entry.125746978=LOAI&entry.886830943=DONVI&entry.707141850=TINH&entry.100141571=TEN&entry.1274951315=CHUCVU&entry.427907692=EMAIL&entry.1406504862=SDT&entry.945143486=QUANTAM&entry.238853530=LOINHAN";
+  var EMAIL = "contact@olym3.com";
+
+  var KEYWORDS = { LOAI:"type", DONVI:"org", TINH:"province", TEN:"name", CHUCVU:"role", EMAIL:"email", SDT:"phone", QUANTAM:"interest", LOINHAN:"msg" };
+  var GF = null;
+  (function(url){
+    if(!url) return;
+    try{
+      var u = new URL(url), map = {};
+      u.searchParams.forEach(function(v,k){ var key = KEYWORDS[String(v).trim().toUpperCase()]; if(/^entry\.\d+$/.test(k) && key) map[key] = k; });
+      if(Object.keys(map).length) GF = { action: u.origin + u.pathname.replace(/\/viewform$/, "/formResponse"), map: map };
+      if(window.console) console.info("[Tidemap] Google Form:", GF ? Object.keys(map).length + "/9 câu hỏi đã nhận diện" : "chưa nhận diện được, kiểm tra lại link điền sẵn");
+    }catch(err){ if(window.console) console.warn("[Tidemap] Link Google Form không hợp lệ"); }
+  })(GOOGLE_FORM_PREFILL_URL);
+
+  var root = document.getElementById("tm-partner");
+  if(!root) return;
+
+  /* --- Header: viền khi cuộn, menu trên điện thoại --- */
+  var hdr = root.querySelector("#tm-hdr");
+  if(hdr){
+    var burger = hdr.querySelector(".burger");
+    var onScroll = function(){ hdr.classList.toggle("scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive:true }); onScroll();
+    burger.addEventListener("click", function(){
+      var open = hdr.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+    });
+    hdr.querySelectorAll(".nav a").forEach(function(a){ a.addEventListener("click", function(){ hdr.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }); });
+  }
+
+  /* --- Nút lên đầu trang --- */
+  var toTop = root.querySelector("#tm-totop");
+  if(toTop){
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var onTop = function(){ toTop.classList.toggle("show", window.scrollY > 600); };
+    window.addEventListener("scroll", onTop, { passive:true }); onTop();
+    toTop.addEventListener("click", function(){
+      window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY, behavior: reduce ? "auto" : "smooth" });
+    });
+  }
+
+  /* --- Thẻ minh họa 3 loại địa bàn --- */
+  var profiles = [
+    { title:"Phường đô thị", score:82, rows:[
+      ["🏛","Trung tâm phục vụ hành chính công","đang mở cửa","600 m"],
+      ["🎭","Sự kiện văn hóa cuối tuần","triển lãm, hòa nhạc, chợ phiên","3"],
+      ["💼","Việc làm trong 10 km","văn phòng, dịch vụ, khu công nghiệp","1.240"],
+      ["🚌","Trạm xe buýt, ga metro","đi bộ","5 phút"],
+      ["🌳","Công viên, sân chơi","có đường chạy bộ","450 m"] ]},
+    { title:"Xã nông thôn", score:74, rows:[
+      ["🌾","Giá lúa hôm nay","chợ đầu mối gần nhất","7.900 đ/kg"],
+      ["🌦","Mưa 3 ngày tới","phù hợp lịch thời vụ","Nhẹ"],
+      ["🏥","Trạm y tế xã","có bác sĩ trực","2 km"],
+      ["🏮","Lễ hội làng","đình làng, tháng Giêng","12 ngày"],
+      ["🛍","Sản phẩm OCOP của xã","đang giới thiệu","8"] ]},
+    { title:"Đặc khu biển đảo", score:79, rows:[
+      ["⛴","Tàu khách ra đảo","chuyến tiếp theo","14:30"],
+      ["🌊","Sóng, gió ngoài khơi","đủ điều kiện ra khơi","Cấp 3"],
+      ["🏖","Điểm du lịch, homestay","đang nhận khách","26"],
+      ["🏥","Trung tâm y tế đặc khu","cấp cứu 24/7","3 km"],
+      ["📶","Sóng di động, internet","tại khu dân cư","4G/5G"] ]}
+  ];
+  var rowsEl = root.querySelector("#tm-rows"), titleEl = root.querySelector("#tm-prof-title"),
+      scoreEl = root.querySelector("#tm-score"), arc = root.querySelector("#tm-arc"), cur = 0, timer;
+  var C = 2 * Math.PI * 28;
+  function esc(t){ var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+  function showProfile(i){
+    cur = i; var p = profiles[i];
+    titleEl.textContent = p.title; scoreEl.textContent = p.score;
+    arc.setAttribute("stroke-dasharray", C.toFixed(1)); arc.style.strokeDashoffset = (C - C * p.score / 100).toFixed(1);
+    rowsEl.innerHTML = p.rows.map(function(r){
+      return '<li><span class="ico" aria-hidden="true">'+r[0]+'</span><span class="t">'+esc(r[1])+'<small>'+esc(r[2])+'</small></span><span class="v">'+esc(r[3])+'</span></li>';
+    }).join("");
+    root.querySelectorAll(".seg-mini button").forEach(function(b){ b.setAttribute("aria-pressed", +b.dataset.p === i ? "true" : "false"); });
+  }
+  root.querySelectorAll(".seg-mini button").forEach(function(b){ b.addEventListener("click", function(){ clearInterval(timer); showProfile(+b.dataset.p); }); });
+  showProfile(0);
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    timer = setInterval(function(){ showProfile((cur + 1) % profiles.length); }, 6000);
+  }
+
+  /* --- 34 tỉnh, thành phố --- */
+  var provinces = ["Hà Nội","TP. Hồ Chí Minh","Hải Phòng","Đà Nẵng","Huế","Cần Thơ","An Giang","Bắc Ninh","Cà Mau","Cao Bằng","Đắk Lắk","Điện Biên","Đồng Nai","Đồng Tháp","Gia Lai","Hà Tĩnh","Hưng Yên","Khánh Hòa","Lai Châu","Lạng Sơn","Lào Cai","Lâm Đồng","Nghệ An","Ninh Bình","Phú Thọ","Quảng Ngãi","Quảng Ninh","Quảng Trị","Sơn La","Tây Ninh","Thái Nguyên","Thanh Hóa","Tuyên Quang","Vĩnh Long"];
+  root.querySelector("#tm-provinces").innerHTML = provinces.map(function(p){ return '<option value="'+p+'">'; }).join("");
+
+  /* --- Tab quyền lợi & form --- */
+  var interests = {
+    ward:   ["Trang sống của địa phương","Thông báo đến người dân","Ý kiến, phản ánh","Quảng bá OCOP, du lịch","Chỉ số chất lượng sống"],
+    school: ["Thực tập, đồ án","Đề tài nghiên cứu","Cuộc thi, khởi nghiệp","Học bổng","Đại sứ quê hương"],
+    biz:    ["Hiện diện trên trang địa phương","Tuyển dụng","Báo cáo vị trí","API, widget dữ liệu","Tài trợ cộng đồng"]
+  };
+  var box = root.querySelector("#tm-interests");
+  function renderInterests(k){
+    box.innerHTML = "";
+    interests[k].forEach(function(t){
+      var l = document.createElement("label"), c = document.createElement("input");
+      c.type = "checkbox"; c.name = "interest"; c.value = t;
+      l.appendChild(c); l.appendChild(document.createTextNode(t)); box.appendChild(l);
+    });
+  }
+  function showTab(k){
+    root.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected", t.dataset.k === k ? "true" : "false"); });
+    root.querySelectorAll(".panel").forEach(function(p){ var on = p.id === "tm-p-" + k; p.classList.toggle("on", on); p.hidden = !on; });
+  }
+  function pickType(k){ var r = root.querySelector('.seg input[data-k="' + k + '"]'); if(r) r.checked = true; renderInterests(k); }
+  root.querySelectorAll(".tab").forEach(function(t){ t.addEventListener("click", function(){ showTab(t.dataset.k); }); });
+  root.querySelectorAll("[data-go]").forEach(function(a){ a.addEventListener("click", function(){ showTab(a.dataset.go); pickType(a.dataset.go); }); });
+  root.querySelectorAll("[data-pick]").forEach(function(a){ a.addEventListener("click", function(){ pickType(a.dataset.pick); }); });
+  root.querySelectorAll(".seg input").forEach(function(r){ r.addEventListener("change", function(){ renderInterests(r.dataset.k); }); });
+  renderInterests("ward");
+
+  var form = root.querySelector("#tm-form"), ok = root.querySelector("#tm-ok");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var bad = null;
+    form.querySelectorAll("[required]").forEach(function(i){
+      var v = i.value.trim(), valid = v && (i.type !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+      i.style.borderColor = valid ? "" : "#E4572E"; i.setAttribute("aria-invalid", valid ? "false" : "true"); if(!valid && !bad) bad = i;
+    });
+    if(bad){ ok.textContent = "Điền các ô có dấu * và kiểm tra lại email để gửi đăng ký."; ok.style.display = "block"; bad.focus(); return; }
+    var fd = new FormData(form), data = {};
+    fd.forEach(function(v,k){ data[k] = data[k] ? data[k] + "; " + v : v; });
+    function done(msg){ ok.textContent = msg; ok.style.display = "block"; }
+    var btn = form.querySelector('button[type="submit"]');
+    if(GF){
+      var body = new URLSearchParams();
+      Object.keys(GF.map).forEach(function(k){ body.append(GF.map[k], data[k] || ""); });
+      btn.disabled = true; btn.textContent = "Đang gửi…";
+      fetch(GF.action, { method:"POST", mode:"no-cors", body: body })
+        .then(function(){ form.reset(); pickType("ward"); done("Đã gửi đăng ký. Đội ngũ OLYM3 sẽ liên hệ trong 2 ngày làm việc."); })
+        .catch(function(){ done("Chưa gửi được do lỗi mạng. Thử lại, hoặc email tới " + EMAIL + "."); })
+        .then(function(){ btn.disabled = false; btn.textContent = "Gửi đăng ký"; });
+    } else {
+      var text = "Loại đối tác: " + data.type + "\nĐơn vị: " + data.org + "\nTỉnh, thành phố: " + data.province + "\nNgười liên hệ: " + data.name + (data.role ? " – " + data.role : "") +
+        "\nEmail: " + data.email + "\nĐiện thoại: " + (data.phone || "") + "\nQuan tâm: " + (data.interest || "") + "\n\n" + (data.msg || "");
+      window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Đăng ký hợp tác Tidemap – " + data.org) + "&body=" + encodeURIComponent(text);
+      done("Ứng dụng email đã mở với nội dung soạn sẵn. Bấm Gửi trong email để hoàn tất.");
+    }
+  });
+})();
+</script>
+<!-- ===================== KẾT THÚC KHỐI NHÚNG ===================== -->
+</body>
+</html>
