@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/hop-tac-tidemap", "destination": "/vi", "permanent": true },
+    { "source": "/hop-tac-tidemap.html", "destination": "/vi", "permanent": true }
+  ]
+}

@@ -92,8 +92,7 @@ TideMap Live phát triển theo **mô hình ba nhà**: chính quyền định h�
 ---
 
 **Công ty TNHH OLYM3**
-
-Địa chỉ: L18-11-13, Tầng 18, Tòa nhà Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Sài Gòn, TP. Hồ Chí Minh
+L18-11-13, Tầng 18, Tòa nhà Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Sài Gòn, TP. Hồ Chí Minh
 Email: [contact@olym3.com](mailto:contact@olym3.com) · Website: [olym3.com](https://www.olym3.com) · [tidemap.live](https://tidemap.live)
 
 *© 2026 Công ty TNHH OLYM3. TideMap là thương hiệu của OLYM3.*

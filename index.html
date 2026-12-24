@@ -1,10 +1,21 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hợp tác cùng Tidemap – Bản đồ sống của mọi phường, xã, đặc khu Việt Nam</title>
-<meta name="description" content="Tidemap mời các phường, xã, đặc khu, nhà trường và doanh nghiệp trên cả nước cùng xây dựng bản đồ phản ánh mọi mặt đời sống xã hội, vì chất lượng sống của người dân.">
+<title>Partner with Tidemap – The living map of every ward, commune and special zone in Vietnam</title>
+<meta name="description" content="Tidemap invites wards, communes, special zones, schools and businesses across Vietnam to build a map of everyday life together, for a better quality of life for everyone.">
+<link rel="canonical" href="https://tidemap.live/">
+<link rel="alternate" hreflang="en" href="https://tidemap.live/">
+<link rel="alternate" hreflang="vi" href="https://tidemap.live/vi">
+<link rel="alternate" hreflang="x-default" href="https://tidemap.live/">
+<link rel="icon" href="brand/favicon.ico" sizes="any">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="brand/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="manifest" href="brand/site.webmanifest">
+<meta name="theme-color" content="#073B4C">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/be-vietnam-pro@5/700.css">
@@ -47,8 +58,9 @@
 #tm-partner .hdr.scrolled{border-color:var(--line)}
 #tm-partner .hdr-in{display:flex;align-items:center;gap:32px;height:72px}
 #tm-partner .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-#tm-partner .brand-word{font-weight:800;font-size:21px;letter-spacing:-.03em;color:var(--sea)}
-#tm-partner .brand-by{font-size:12px;color:var(--muted);font-weight:500;margin-left:2px;padding-left:10px;border-left:1px solid var(--line)}
+#tm-partner .brand-logo{display:block;height:48px;width:auto}
+#tm-partner .ftr .brand-logo{height:58px}
+#tm-partner .brand-by{font-size:12px;color:var(--muted);font-weight:500;margin-left:8px;padding-left:12px;border-left:1px solid var(--line)}
 #tm-partner .nav{display:flex;gap:4px;margin-left:auto}
 #tm-partner .nav a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;color:var(--ink)}
 #tm-partner .nav a:hover{background:var(--salt)}
@@ -194,6 +206,8 @@
 #tm-partner .about strong{color:#fff}
 #tm-partner .mods{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 #tm-partner .mods span{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(6,214,160,.14);color:var(--foam)}
+#tm-partner .mod-link{text-decoration:none;display:inline-flex}
+#tm-partner .mod-link:hover span{background:var(--foam);color:var(--sea)}
 #tm-partner .about .note{font-size:13px;color:#9fc3ce}
 #tm-partner .kv{margin:28px 0 0;display:grid;grid-template-columns:110px 1fr;row-gap:12px;column-gap:16px;font-size:15px}
 #tm-partner .kv dt{color:#9fc3ce}
@@ -234,7 +248,6 @@
 /* ---------- FOOTER ---------- */
 #tm-partner .ftr{background:#05303E;color:#c6dde4;padding:72px 0 28px;font-size:15px}
 #tm-partner .ftr-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.12)}
-#tm-partner .ftr .brand-word{color:#fff}
 #tm-partner .ftr .brand-by{border-color:rgba(255,255,255,.2);color:#9fc3ce}
 #tm-partner .ftr-tag{margin-top:16px;max-width:32ch;color:#9fc3ce}
 #tm-partner .ftr h4{margin:0 0 14px;font-size:15px;color:#fff;font-weight:700}
@@ -242,6 +255,12 @@
 #tm-partner .ftr a{text-decoration:none}
 #tm-partner .ftr a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 #tm-partner .ftr address{font-style:normal;display:grid;gap:9px}
+#tm-partner .ftr .social{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#tm-partner .ftr .social a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#c6dde4;transition:background .15s,color .15s}
+#tm-partner .ftr .social a:hover{background:var(--foam);color:var(--sea);text-decoration:none}
+#tm-partner .social svg{width:18px;height:18px}
+#tm-partner .legal-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+#tm-partner .legal-links a{color:#c6dde4}
 #tm-partner .ftr-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:13px;color:#86aebb}
 
 
@@ -288,6 +307,16 @@
   #tm-partner .ftr-top{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){#tm-partner *{animation:none!important;transition:none!important}}
+
+/* ---------- LANGUAGE SWITCH ---------- */
+#tm-partner .lang{display:inline-flex;flex:none;padding:3px;border-radius:999px;background:var(--salt);border:1px solid var(--line)}
+#tm-partner .lang a{display:grid;place-items:center;min-width:38px;height:36px;padding:0 8px;border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;color:var(--muted)}
+#tm-partner .lang a:hover{color:var(--sea)}
+#tm-partner .lang a[aria-current]{background:var(--sea);color:#fff}
+@media (min-width:1021px){#tm-partner .hdr-in{gap:20px}}
+@media (min-width:1021px) and (max-width:1160px){#tm-partner .hdr .brand-by{display:none}#tm-partner .hdr-in{gap:14px}#tm-partner .nav{gap:0}#tm-partner .nav a{padding:8px 9px;white-space:nowrap}#tm-partner .hdr .btn{white-space:nowrap;padding:0 16px}}
+@media (max-width:1020px){#tm-partner .hdr-in{gap:12px}#tm-partner .lang{margin-left:auto}#tm-partner .burger{margin-left:0;flex:none}}
+@media (max-width:350px){#tm-partner .hdr-in{gap:8px}#tm-partner .lang a{min-width:32px;padding:0 5px}#tm-partner .doc .tbl{overflow-wrap:anywhere}}
 </style>
 </head>
 <body style="margin:0">
@@ -298,20 +327,24 @@
   <!-- HEADER (bỏ khối này nếu trang chủ đã có header riêng) -->
   <header class="hdr" id="tm-hdr">
     <div class="wrap hdr-in">
-      <a class="brand" href="#tm-top" aria-label="Tidemap by OLYM3 – về đầu trang">
-        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#073B4C"/><path d="M17 6.5c-4.4 0-8 3.4-8 7.8 0 5.6 8 13.2 8 13.2s8-7.6 8-13.2c0-4.4-3.6-7.8-8-7.8z" fill="#fff"/><path d="M11.4 15.2c1.9-1.2 3.7-1.2 5.6 0s3.7 1.2 5.6 0" fill="none" stroke="#118AB2" stroke-width="2" stroke-linecap="round"/><path d="M12.4 18.6c1.6-1 3.1-1 4.6 0s3.1 1 4.6 0" fill="none" stroke="#06D6A0" stroke-width="2" stroke-linecap="round"/></svg>
-        <span class="brand-word">Tidemap</span><span class="brand-by">by OLYM3</span>
+      <a class="brand" href="#tm-top" aria-label="Tidemap Live Vietnam by OLYM3 – back to top">
+        <img class="brand-logo" src="brand/tidemap-live-vn_horizontal.svg" alt="Tidemap Live Vietnam" width="155" height="48">
+        <span class="brand-by">by OLYM3</span>
       </a>
-      <nav class="nav" id="tm-nav" aria-label="Điều hướng trang">
-        <a href="#tm-fields">Lĩnh vực</a>
-        <a href="#tm-model">Mô hình ba nhà</a>
-        <a href="#tm-tracks">Quyền lợi</a>
-        <a href="#tm-road">Lộ trình</a>
-        <a href="#tm-faq">Hỏi đáp</a>
-        <a class="nav-cta" href="#tm-join">Đăng ký hợp tác</a>
+      <nav class="nav" id="tm-nav" aria-label="Page navigation">
+        <a href="#tm-fields">Topics</a>
+        <a href="#tm-model">How it works</a>
+        <a href="#tm-tracks">Benefits</a>
+        <a href="#tm-road">Roadmap</a>
+        <a href="#tm-faq">FAQ</a>
+        <a class="nav-cta" href="#tm-join">Become a partner</a>
       </nav>
-      <a class="btn btn-sea btn-cta" href="#tm-join">Đăng ký hợp tác</a>
-      <button class="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="tm-nav"><span></span></button>
+      <nav class="lang" aria-label="Language">
+        <a href="index.html" lang="en" hreflang="en" aria-label="English" title="English" aria-current="true">EN</a>
+        <a href="vi.html" lang="vi" hreflang="vi" aria-label="Tiếng Việt" title="Tiếng Việt">VI</a>
+      </nav>
+      <a class="btn btn-sea btn-cta" href="#tm-join">Become a partner</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="tm-nav"><span></span></button>
     </div>
   </header>
 
@@ -322,49 +355,49 @@
     </svg>
     <div class="wrap hero-in">
       <div>
-        <h1>Bản đồ sống của mọi phường, xã, đặc khu Việt Nam</h1>
-        <p class="hero-sub">Tidemap đưa mọi mặt đời sống lên một bản đồ – dịch vụ công, việc làm, trường học, trạm y tế, lễ hội làng – để người dân ở phố thị, vùng quê hay hải đảo đều tìm được điều tốt đẹp quanh mình.</p>
+        <h1>The living map of every community in Vietnam</h1>
+        <p class="hero-sub">Tidemap puts everyday life on one map: public services, jobs, schools, health stations, village festivals. Whether you live in a city, the countryside or on an island, you can find the good things around you.</p>
         <div class="hero-cta">
-          <a class="btn btn-foam" href="#tm-join">Đăng ký hợp tác</a>
-          <a class="btn btn-line" href="#tm-tracks">Xem quyền lợi</a>
+          <a class="btn btn-foam" href="#tm-join">Become a partner</a>
+          <a class="btn btn-line" href="#tm-tracks">See the benefits</a>
         </div>
-        <div class="aud">Bạn là
-          <a href="#tm-tracks" data-go="ward">phường, xã, đặc khu</a>
-          <a href="#tm-tracks" data-go="school">nhà trường</a>
-          <a href="#tm-tracks" data-go="biz">doanh nghiệp</a>
+        <div class="aud">I represent a
+          <a href="#tm-tracks" data-go="ward">ward, commune or special zone</a>
+          <a href="#tm-tracks" data-go="school">school</a>
+          <a href="#tm-tracks" data-go="biz">business</a>
         </div>
       </div>
 
       <div class="tile">
         <svg class="tile-pin" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2C11 2 5.5 7.3 5.5 14.2 5.5 23 18 34 18 34s12.5-11 12.5-19.8C30.5 7.3 25 2 18 2z" fill="#06D6A0"/><circle cx="18" cy="14" r="5" fill="#073B4C"/></svg>
-        <div class="seg-mini" role="group" aria-label="Chọn loại địa bàn minh họa">
-          <button type="button" data-p="0" aria-pressed="true">Phường đô thị</button>
-          <button type="button" data-p="1" aria-pressed="false">Xã nông thôn</button>
-          <button type="button" data-p="2" aria-pressed="false">Đặc khu biển đảo</button>
+        <div class="seg-mini" role="group" aria-label="Choose a sample type of area">
+          <button type="button" data-p="0" aria-pressed="true">Urban ward</button>
+          <button type="button" data-p="1" aria-pressed="false">Rural commune</button>
+          <button type="button" data-p="2" aria-pressed="false">Island zone</button>
         </div>
         <div class="tile-head">
-          <div><small>Hôm nay quanh bạn</small><b id="tm-prof-title">Phường đô thị</b></div>
-          <div class="score" title="Chỉ số sống tốt (minh họa)">
+          <div><small>Around you today</small><b id="tm-prof-title">Urban ward</b></div>
+          <div class="score" title="Livability index (illustrative)">
             <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#E6F0F3" stroke-width="6"/><circle class="arc" id="tm-arc" cx="32" cy="32" r="28" fill="none" stroke="#06D6A0" stroke-width="6" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="176"/></svg>
             <span id="tm-score">82</span>
           </div>
         </div>
         <ul class="rows" id="tm-rows"></ul>
-        <p class="tile-note">Minh họa giao diện. Vòng tròn là chỉ số sống tốt của địa bàn.</p>
+        <p class="tile-note">Interface illustration. The ring shows the area’s livability index.</p>
       </div>
     </div>
   </section>
 
   <!-- FACTS -->
-  <section class="facts" aria-label="Bối cảnh">
+  <section class="facts" aria-label="Background">
     <div class="wrap">
       <div class="facts-in">
-        <div class="fact"><b>102,3 triệu</b><span>người dân Việt Nam</span></div>
-        <div class="fact"><b>34</b><span>tỉnh, thành phố</span></div>
-        <div class="fact"><b>3.321</b><span>phường, xã, đặc khu, mỗi nơi một trang sống</span></div>
-        <div class="fact"><b>61%</b><span>dân số ở nông thôn, nơi thông tin còn thiếu nhất</span></div>
+        <div class="fact"><b>102.3 million</b><span>people in Vietnam</span></div>
+        <div class="fact"><b>34</b><span>provinces and cities</span></div>
+        <div class="fact"><b>3,321</b><span>wards, communes and special zones, each with its own live page</span></div>
+        <div class="fact"><b>61%</b><span>of people live in rural areas, where information is scarcest</span></div>
       </div>
-      <p class="facts-src">Nguồn: Cục Thống kê (dân số 2025); Ủy ban Thường vụ Quốc hội (sắp xếp đơn vị hành chính 2025).</p>
+      <p class="facts-src">Sources: National Statistics Office (2025 population); National Assembly Standing Committee (2025 administrative reorganization).</p>
     </div>
   </section>
 
@@ -372,18 +405,18 @@
   <section class="sec" id="tm-fields">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Tám lĩnh vực, trọn vẹn đời sống</h2>
-        <p>Tidemap kết nối bản đồ số, dữ liệu của địa phương, dữ liệu mở và đóng góp của cộng đồng, rồi sắp xếp theo từng phường, xã, đặc khu để ai cũng tìm được thông tin nơi mình sống.</p>
+        <h2>Eight topics, the whole of daily life</h2>
+        <p>Tidemap connects digital maps, local government data, open data and community contributions, then organizes them by ward, commune and special zone so anyone can find information about where they live.</p>
       </div>
       <div class="fields">
-        <div class="field"><span class="gl" aria-hidden="true">🏛</span><div><h3>Hành chính &amp; dịch vụ công</h3><p>Chính quyền gần dân hơn.</p><ul><li>Trụ sở, giờ làm việc</li><li>Thủ tục, thông báo</li><li>Ý kiến người dân</li></ul></div></div>
-        <div class="field"><span class="gl" aria-hidden="true">💼</span><div><h3>Kinh tế &amp; việc làm</h3><p>Cơ hội ở ngay quê mình.</p><ul><li>Việc làm, khu công nghiệp</li><li>Chợ, giá nông sản, OCOP</li><li>Làng nghề, hợp tác xã</li></ul></div></div>
-        <div class="field"><span class="gl" aria-hidden="true">🏙</span><div><h3>Đô thị, nông thôn &amp; hạ tầng</h3><p>Nơi mình sống đang đổi thay.</p><ul><li>Quy hoạch, dự án</li><li>Xe buýt, bến phà</li><li>Điện, nước, sóng di động</li></ul></div></div>
-        <div class="field"><span class="gl" aria-hidden="true">🎭</span><div><h3>Văn hóa, lễ hội &amp; du lịch</h3><p>Bản sắc riêng của mỗi vùng đất.</p><ul><li>Lễ hội, phiên chợ</li><li>Di tích, đình chùa, bảo tàng</li><li>Ẩm thực, homestay</li></ul></div></div>
-        <div class="field"><span class="gl" aria-hidden="true">🎓</span><div><h3>Giáo dục</h3><p>Học tập suốt đời, ở mọi nơi.</p><ul><li>Trường học, tuyển sinh</li><li>Thư viện, học tập cộng đồng</li><li>Học nghề, học bổng</li></ul></div></div>
-        <div class="field"><span class="gl" aria-hidden="true">🏥</span><div><h3>Y tế &amp; an sinh xã hội</h3><p>Không ai bị bỏ lại phía sau.</p><ul><li>Trạm y tế, nhà thuốc</li><li>Chính sách người cao tuổi, khuyết tật</li><li>Điểm hỗ trợ, thiện nguyện</li></ul></div></div>
-        <div class="field"><span class="gl" aria-hidden="true">🌤</span><div><h3>Môi trường &amp; thiên tai</h3><p>Chủ động trước thời tiết.</p><ul><li>Thời tiết, lịch thời vụ</li><li>Bão, lũ, triều, sạt lở</li><li>Rác thải, nước sạch</li></ul></div></div>
-        <div class="field"><span class="gl" aria-hidden="true">🤝</span><div><h3>An toàn &amp; cộng đồng</h3><p>Xóm giềng gắn kết, bình yên.</p><ul><li>PCCC, cứu hộ</li><li>Nhà văn hóa, sân chơi</li><li>Hoạt động thôn, ấp, tổ dân phố</li></ul></div></div>
+        <div class="field"><span class="gl" aria-hidden="true">🏛</span><div><h3>Administration &amp; public services</h3><p>Government, closer to people.</p><ul><li>Offices, opening hours</li><li>Procedures, notices</li><li>Residents’ feedback</li></ul></div></div>
+        <div class="field"><span class="gl" aria-hidden="true">💼</span><div><h3>Economy &amp; jobs</h3><p>Opportunities close to home.</p><ul><li>Jobs, industrial parks</li><li>Markets, crop prices, OCOP local products</li><li>Craft villages, cooperatives</li></ul></div></div>
+        <div class="field"><span class="gl" aria-hidden="true">🏙</span><div><h3>Urban, rural &amp; infrastructure</h3><p>See how your area is changing.</p><ul><li>Planning, projects</li><li>Buses, ferry landings</li><li>Power, water, mobile coverage</li></ul></div></div>
+        <div class="field"><span class="gl" aria-hidden="true">🎭</span><div><h3>Culture, festivals &amp; tourism</h3><p>The character of every region.</p><ul><li>Festivals, fairs</li><li>Heritage sites, temples, museums</li><li>Food, homestays</li></ul></div></div>
+        <div class="field"><span class="gl" aria-hidden="true">🎓</span><div><h3>Education</h3><p>Lifelong learning, everywhere.</p><ul><li>Schools, admissions</li><li>Libraries, community learning</li><li>Vocational training, scholarships</li></ul></div></div>
+        <div class="field"><span class="gl" aria-hidden="true">🏥</span><div><h3>Health &amp; social welfare</h3><p>No one left behind.</p><ul><li>Health stations, pharmacies</li><li>Support for older and disabled people</li><li>Aid and volunteer points</li></ul></div></div>
+        <div class="field"><span class="gl" aria-hidden="true">🌤</span><div><h3>Environment &amp; natural disasters</h3><p>Ready for the weather.</p><ul><li>Weather, crop calendar</li><li>Storms, floods, tides, landslides</li><li>Waste, clean water</li></ul></div></div>
+        <div class="field"><span class="gl" aria-hidden="true">🤝</span><div><h3>Safety &amp; community</h3><p>Close-knit, peaceful neighborhoods.</p><ul><li>Fire safety, rescue</li><li>Community halls, playgrounds</li><li>Village and neighborhood activities</li></ul></div></div>
       </div>
     </div>
   </section>
@@ -391,25 +424,25 @@
   <!-- MODEL -->
   <section class="sec model" id="tm-model">
     <div class="wrap model-in">
-      <svg class="tri" viewBox="-10 -10 480 440" role="img" aria-label="Sơ đồ mô hình ba nhà: Nhà nước, Nhà trường, Doanh nghiệp cùng hướng về người dân">
+      <svg class="tri" viewBox="-10 -10 480 440" role="img" aria-label="Diagram of the three-partner model: government, schools and businesses working together for residents">
         <path d="M230 70 L80 330 L380 330 Z" stroke="#118AB2" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>
         <circle cx="230" cy="232" r="66" fill="#06D6A0"/>
-        <text x="230" y="228" text-anchor="middle" fill="#073B4C" font-size="18" font-weight="800">Người dân</text>
-        <text x="230" y="250" text-anchor="middle" fill="#073B4C" font-size="12" font-weight="500">sống tốt hơn</text>
+        <text x="230" y="228" text-anchor="middle" fill="#073B4C" font-size="18" font-weight="800">Residents</text>
+        <text x="230" y="250" text-anchor="middle" fill="#073B4C" font-size="12" font-weight="500">live better</text>
         <g text-anchor="middle" font-weight="800" font-size="16">
-          <circle cx="230" cy="70" r="66" fill="#073B4C"/><text x="230" y="76" fill="#fff">Nhà nước</text>
-          <circle cx="80" cy="330" r="66" fill="#073B4C"/><text x="80" y="336" fill="#fff">Nhà trường</text>
-          <circle cx="380" cy="330" r="66" fill="#073B4C"/><text x="380" y="336" fill="#fff">Doanh nghiệp</text>
+          <circle cx="230" cy="70" r="66" fill="#073B4C"/><text x="230" y="76" fill="#fff">Government</text>
+          <circle cx="80" cy="330" r="66" fill="#073B4C"/><text x="80" y="336" fill="#fff">Schools</text>
+          <circle cx="380" cy="330" r="66" fill="#073B4C"/><text x="380" y="336" fill="#fff">Businesses</text>
         </g>
       </svg>
       <div>
-        <h2>Ba nhà cùng làm, người dân hưởng lợi</h2>
+        <h2>Three partners at work, residents benefit</h2>
         <div class="roles">
-          <div class="role"><b>Nhà nước</b><span>Chính quyền cấp xã và cơ quan quản lý định hướng nhu cầu, xác thực thông tin, tạo điều kiện kết nối dữ liệu.</span></div>
-          <div class="role"><b>Nhà trường</b><span>Trường đại học ở mọi vùng miền nghiên cứu, đào tạo và đưa sinh viên về với địa phương.</span></div>
-          <div class="role"><b>Doanh nghiệp</b><span>OLYM3 xây dựng, vận hành Tidemap và chia sẻ ngược dữ liệu giúp chính quyền hoạch định tốt hơn.</span></div>
+          <div class="role"><b>Government</b><span>Commune-level authorities and regulators define needs, verify information and enable data connections.</span></div>
+          <div class="role"><b>Schools</b><span>Universities in every region do research, train students and bring them into local communities.</span></div>
+          <div class="role"><b>Businesses</b><span>OLYM3 builds and runs Tidemap, and shares data back to help government plan better.</span></div>
         </div>
-        <p class="legal">Hợp tác theo thỏa thuận khung, tuân thủ Luật Dữ liệu, Luật Bảo vệ dữ liệu cá nhân và Luật Khoa học, công nghệ và đổi mới sáng tạo.</p>
+        <p class="legal">Partnerships run under a framework agreement and comply with Vietnam’s Law on Data, Law on Personal Data Protection, and Law on Science, Technology and Innovation.</p>
       </div>
     </div>
   </section>
@@ -418,66 +451,66 @@
   <section class="sec tracks" id="tm-tracks">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Đối tác nhận được gì khi tham gia</h2>
-        <p>Chọn nhóm của bạn để xem quyền lợi và những việc cần cùng làm.</p>
+        <h2>What partners gain by joining</h2>
+        <p>Choose your group to see the benefits and what we would do together.</p>
       </div>
-      <div class="tabs" role="tablist" aria-label="Nhóm đối tác">
-        <button class="tab" role="tab" aria-selected="true" aria-controls="tm-p-ward" id="tm-t-ward" data-k="ward"><span class="tab-ic" aria-hidden="true">🏛</span><span class="tab-t">Phường, xã, đặc khu<small>Chính quyền cơ sở</small></span></button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="tm-p-school" id="tm-t-school" data-k="school"><span class="tab-ic" aria-hidden="true">🎓</span><span class="tab-t">Nhà trường<small>Đại học, cao đẳng, viện</small></span></button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="tm-p-biz" id="tm-t-biz" data-k="biz"><span class="tab-ic" aria-hidden="true">🏢</span><span class="tab-t">Doanh nghiệp<small>Khu công nghiệp, dịch vụ, tài trợ</small></span></button>
+      <div class="tabs" role="tablist" aria-label="Partner groups">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="tm-p-ward" id="tm-t-ward" data-k="ward"><span class="tab-ic" aria-hidden="true">🏛</span><span class="tab-t">Wards, communes, special zones<small>Local government</small></span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tm-p-school" id="tm-t-school" data-k="school"><span class="tab-ic" aria-hidden="true">🎓</span><span class="tab-t">Schools<small>Universities, colleges, institutes</small></span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="tm-p-biz" id="tm-t-biz" data-k="biz"><span class="tab-ic" aria-hidden="true">🏢</span><span class="tab-t">Businesses<small>Industrial parks, services, sponsors</small></span></button>
       </div>
 
       <div class="panel on" role="tabpanel" id="tm-p-ward" aria-labelledby="tm-t-ward">
-        <div class="get"><h3>Địa phương nhận được</h3><ul class="chk">
-          <li>Trang sống riêng: dịch vụ công, trường, trạm y tế, chợ, lễ hội, di tích, điểm du lịch</li>
-          <li>Kênh đưa thông báo, lịch sự kiện, cảnh báo thời tiết – thiên tai đến từng người dân</li>
-          <li>Ý kiến, phản ánh của người dân hiện trên bản đồ để xử lý kịp thời</li>
-          <li>Quảng bá sản phẩm OCOP, làng nghề, du lịch cộng đồng</li>
-          <li>Báo cáo chỉ số chất lượng sống cấp xã phục vụ điều hành và thu hút đầu tư</li>
+        <div class="get"><h3>What local authorities get</h3><ul class="chk">
+          <li>Your own live page: public services, schools, health stations, markets, festivals, heritage sites, attractions</li>
+          <li>A channel that brings notices, event calendars and weather and disaster alerts to every resident</li>
+          <li>Residents’ feedback and reports shown on the map for timely action</li>
+          <li>Promotion for OCOP (One Commune One Product) goods, craft villages and community tourism</li>
+          <li>Commune-level quality of life reports to support governance and attract investment</li>
         </ul></div>
-        <div class="give"><h3>Địa phương cùng làm</h3><ul class="chk">
-          <li>Cử 01 cán bộ đầu mối</li>
-          <li>Xác nhận thông tin trụ sở, trường, trạm y tế</li>
-          <li>Chia sẻ lịch lễ hội, điểm văn hóa, sản phẩm địa phương</li>
-          <li>Giới thiệu Tidemap qua loa truyền thanh, nhóm Zalo, thôn, ấp</li>
+        <div class="give"><h3>What local authorities do</h3><ul class="chk">
+          <li>Appoint one contact officer</li>
+          <li>Confirm details of offices, schools and health stations</li>
+          <li>Share festival dates, cultural sites and local products</li>
+          <li>Introduce Tidemap through public loudspeakers, Zalo groups and villages</li>
         </ul>
-        <p class="fit">Mở cho cả 3.321 phường, xã, đặc khu, từ trung tâm đô thị đến vùng sâu, biên giới, hải đảo.</p>
-        <a class="btn btn-foam" href="#tm-join" data-pick="ward">Đăng ký cho địa phương</a></div>
+        <p class="fit">Open to all 3,321 wards, communes and special zones, from city centers to remote, border and island areas.</p>
+        <a class="btn btn-foam" href="#tm-join" data-pick="ward">Register your local authority</a></div>
       </div>
 
       <div class="panel" role="tabpanel" id="tm-p-school" aria-labelledby="tm-t-school" hidden>
-        <div class="get"><h3>Nhà trường nhận được</h3><ul class="chk">
-          <li>Bài toán thực tế về chính quyền số, đô thị thông minh, nông thôn mới, văn hóa số</li>
-          <li>Chỗ thực tập, học kỳ doanh nghiệp, cơ hội việc làm cho sinh viên</li>
-          <li>Học bổng Tidemap và cuộc thi “Sống tốt Việt Nam” hằng năm</li>
-          <li>Cùng nghiên cứu bộ chỉ số chất lượng sống cấp xã, công bố khoa học chung</li>
-          <li>Sinh viên làm “đại sứ quê hương”, số hóa văn hóa, di sản, sản phẩm quê mình</li>
+        <div class="get"><h3>What schools get</h3><ul class="chk">
+          <li>Real-world problems in digital government, smart cities, new-style rural development and digital culture</li>
+          <li>Internships, industry semesters and job opportunities for students</li>
+          <li>Tidemap scholarships and the annual “Sống tốt Việt Nam” (Living Well in Vietnam) competition</li>
+          <li>Joint research on a commune-level quality of life index, with joint publications</li>
+          <li>Students become “hometown ambassadors”, digitizing the culture, heritage and products of where they come from</li>
         </ul></div>
-        <div class="give"><h3>Nhà trường cùng làm</h3><ul class="chk">
-          <li>Giảng viên hướng dẫn, chủ trì đề tài</li>
-          <li>Giới thiệu sinh viên thực tập, tình nguyện theo vùng</li>
-          <li>Kết nối các địa phương nơi trường đặt cơ sở</li>
-          <li>Đồng tổ chức cuộc thi, khởi nghiệp</li>
+        <div class="give"><h3>What schools do</h3><ul class="chk">
+          <li>Provide faculty to supervise students and lead research</li>
+          <li>Refer students for internships and volunteering by region</li>
+          <li>Connect us with the local authorities where your campuses are</li>
+          <li>Co-host competitions and startup programs</li>
         </ul>
-        <p class="fit">Phù hợp ngành CNTT, AI, viễn thông, quy hoạch, nông nghiệp, du lịch, văn hóa, công tác xã hội, kinh tế.</p>
-        <a class="btn btn-foam" href="#tm-join" data-pick="school">Đăng ký cho nhà trường</a></div>
+        <p class="fit">A good fit for IT, AI, telecoms, planning, agriculture, tourism, culture, social work and economics.</p>
+        <a class="btn btn-foam" href="#tm-join" data-pick="school">Register your school</a></div>
       </div>
 
       <div class="panel" role="tabpanel" id="tm-p-biz" aria-labelledby="tm-t-biz" hidden>
-        <div class="get"><h3>Doanh nghiệp nhận được</h3><ul class="chk">
-          <li>Hiện diện trên trang sống của từng địa phương: tuyển dụng, dịch vụ, điểm bán, điểm du lịch</li>
-          <li>Trang giới thiệu khu công nghiệp, vùng nguyên liệu, hợp tác xã</li>
-          <li>Báo cáo vị trí: dân cư, hạ tầng, tiện ích, rủi ro thiên tai theo xã, phường</li>
-          <li>API và widget dữ liệu đời sống cho ứng dụng của bạn</li>
-          <li>Tài trợ thư viện, sân chơi, học bổng, sự kiện văn hóa mang tên doanh nghiệp</li>
+        <div class="get"><h3>What businesses get</h3><ul class="chk">
+          <li>A presence on each area’s live page: hiring, services, points of sale, attractions</li>
+          <li>Profile pages for industrial parks, raw material areas and cooperatives</li>
+          <li>Location reports: population, infrastructure, amenities and disaster risk by commune and ward</li>
+          <li>Everyday-life data APIs and widgets for your apps</li>
+          <li>Sponsorship of libraries, playgrounds, scholarships and cultural events in your company’s name</li>
         </ul></div>
-        <div class="give"><h3>Doanh nghiệp cùng làm</h3><ul class="chk">
-          <li>Chia sẻ thông tin dịch vụ, tuyển dụng, sản phẩm</li>
-          <li>Tài trợ chương trình cộng đồng, học bổng, cuộc thi</li>
-          <li>Đặt hàng giải pháp, cùng phát triển sản phẩm dữ liệu</li>
+        <div class="give"><h3>What businesses do</h3><ul class="chk">
+          <li>Share information on services, vacancies and products</li>
+          <li>Sponsor community programs, scholarships and competitions</li>
+          <li>Commission solutions and co-develop data products</li>
         </ul>
-        <p class="fit">Phù hợp khu công nghiệp, nông nghiệp, du lịch, bán lẻ, ngân hàng, bảo hiểm, logistics, viễn thông.</p>
-        <a class="btn btn-foam" href="#tm-join" data-pick="biz">Đăng ký cho doanh nghiệp</a></div>
+        <p class="fit">A good fit for industrial parks, agriculture, tourism, retail, banking, insurance, logistics and telecoms.</p>
+        <a class="btn btn-foam" href="#tm-join" data-pick="biz">Register your business</a></div>
       </div>
     </div>
   </section>
@@ -486,14 +519,14 @@
   <section class="sec">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Một ngày với Tidemap, khắp mọi miền</h2>
-        <p>Những tình huống nhỏ mà Tidemap hướng tới, ở bốn kiểu địa bàn khác nhau.</p>
+        <h2>A day with Tidemap, across the country</h2>
+        <p>Small moments Tidemap is designed for, in four different settings.</p>
       </div>
       <div class="stories">
-        <article class="story"><div class="who">Chị Lan, phường đô thị</div><h3>Cuối tuần có gì gần nhà?</h3><p>Thấy phường có triển lãm ảnh và chợ phiên, cả nhà đi bộ mười phút là tới, rồi ghé công viên cho bé chơi.</p></article>
-        <article class="story"><div class="who">Bác Hòa, xã nông thôn</div><h3>Biết giá trước khi bán</h3><p>Xem giá lúa ở chợ đầu mối, dự báo mưa tuần tới để chọn ngày thu hoạch; đưa sản phẩm OCOP của hợp tác xã lên bản đồ.</p></article>
-        <article class="story"><div class="who">Anh Minh, đặc khu biển đảo</div><h3>Ra khơi an tâm</h3><p>Theo dõi gió, sóng, lịch tàu khách; homestay của gia đình xuất hiện trên bản đồ du lịch của đặc khu.</p></article>
-        <article class="story"><div class="who">Cán bộ UBND xã</div><h3>Gần dân, hiểu dân</h3><p>Gửi thông báo đến từng thôn, xem phản ánh trên bản đồ, theo dõi chỉ số sống tốt của xã theo quý.</p></article>
+        <article class="story"><div class="who">Lan, urban ward</div><h3>What’s on nearby this weekend?</h3><p>She sees a photo exhibition and a fair in her ward. The family walks there in ten minutes, then stops at the park so the kids can play.</p></article>
+        <article class="story"><div class="who">Hòa, rural commune</div><h3>Know the price before selling</h3><p>He checks wholesale rice prices and next week’s rain forecast to pick a harvest day, and puts his cooperative’s OCOP products on the map.</p></article>
+        <article class="story"><div class="who">Minh, island special zone</div><h3>Heading out to sea with confidence</h3><p>He follows wind, waves and ferry times, while his family’s homestay appears on the zone’s tourism map.</p></article>
+        <article class="story"><div class="who">Commune People’s Committee officer</div><h3>Closer to residents</h3><p>Sends notices to each village, views reports on the map and tracks the commune’s livability index every quarter.</p></article>
       </div>
     </div>
   </section>
@@ -502,13 +535,13 @@
   <section class="sec road" id="tm-road">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Từ những địa phương đầu tiên đến cả nước</h2>
-        <p>Lộ trình dự kiến, điều chỉnh theo số địa phương và đối tác tham gia.</p>
+        <h2>From the first communities to the whole country</h2>
+        <p>Planned roadmap, adjusted to the number of local authorities and partners taking part.</p>
       </div>
       <ol class="tl">
-        <li><span class="dot">1</span><div class="when">Năm 2027</div><h3>Những trang sống đầu tiên</h3><p>Thí điểm tại TP.HCM và các tỉnh, thành đăng ký đợt đầu, đủ cả phường đô thị, xã nông thôn, đặc khu biển đảo.</p></li>
-        <li><span class="dot">2</span><div class="when">Năm 2028</div><h3>Phủ 34 tỉnh, thành phố</h3><p>Mỗi phường, xã, đặc khu có trang sống riêng; mạng lưới trường đại học và sinh viên tình nguyện ở mọi vùng.</p></li>
-        <li><span class="dot">3</span><div class="when">Năm 2029</div><h3>Chỉ số sống tốt cấp xã</h3><p>Bộ chỉ số chất lượng sống cho 3.321 đơn vị, giúp chính quyền hoạch định và người dân chọn nơi sống, làm việc.</p></li>
+        <li><span class="dot">1</span><div class="when">2027</div><h3>The first live pages</h3><p>Pilots in Ho Chi Minh City and the first provinces and cities to register, covering urban wards, rural communes and island special zones.</p></li>
+        <li><span class="dot">2</span><div class="when">2028</div><h3>All 34 provinces and cities</h3><p>Every ward, commune and special zone has its own live page, backed by a network of universities and student volunteers in every region.</p></li>
+        <li><span class="dot">3</span><div class="when">2029</div><h3>Commune-level livability index</h3><p>A quality of life index for 3,321 units that helps government plan and helps people choose where to live and work.</p></li>
       </ol>
     </div>
   </section>
@@ -520,50 +553,50 @@
     </svg>
     <div class="wrap join-in">
       <div>
-        <h2>Bắt đầu bằng một cuộc trao đổi 30 phút</h2>
-        <p class="join-lead">Để lại thông tin, đội ngũ OLYM3 sẽ liên hệ trong 2 ngày làm việc để giới thiệu chi tiết và gửi hồ sơ hợp tác phù hợp.</p>
+        <h2>Start with a <span style="white-space:nowrap">30-minute</span> conversation</h2>
+        <p class="join-lead">Leave your details and the OLYM3 team will contact you within 2 working days with a full introduction and the right partnership documents.</p>
         <div class="about">
           <div class="about-head">
-            <svg width="44" height="44" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#06D6A0"/><path d="M17 6.5c-4.4 0-8 3.4-8 7.8 0 5.6 8 13.2 8 13.2s8-7.6 8-13.2c0-4.4-3.6-7.8-8-7.8z" fill="#073B4C"/><path d="M11.4 15.2c1.9-1.2 3.7-1.2 5.6 0s3.7 1.2 5.6 0" fill="none" stroke="#06D6A0" stroke-width="2" stroke-linecap="round"/></svg>
-            <div><b>Công ty TNHH OLYM3</b><small>Thành lập 11/07/2024 tại TP. Hồ Chí Minh</small></div>
+            <img src="brand/tidemap-live_icon_on-dark.svg" alt="" width="48" height="48" style="border-radius:12px">
+            <div><b>OLYM3 Co., Ltd.</b><small>Founded 11 July 2024 in Ho Chi Minh City</small></div>
           </div>
-          <p>OLYM3 phát triển <strong>Tidemap – Vietnam Living Map</strong>, nền tảng dữ liệu kinh tế – xã hội đa đơn vị cho chính quyền cơ sở. Dữ liệu đi từ ứng dụng thu thập thực địa đến cơ sở dữ liệu không gian, bản đồ số và bảng điều hành, để mỗi địa phương biết rõ từng góc nơi mình sống.</p>
-          <div class="mods"><span>Tidemap Thực địa</span><span>Tidemap Dữ liệu</span><span>Tidemap Bản đồ</span><span>Tidemap Điều hành</span></div>
-          <p class="note">Đang mở thí điểm cho phường, xã và đặc khu. Dữ liệu thuộc về địa phương, lưu trữ tại Việt Nam, xuất được ở định dạng mở.</p>
+          <p>OLYM3 develops <strong>Tidemap – Vietnam Living Map</strong>, a multi-tenant socio-economic data platform for local government. Data flows from a field collection app to a spatial database, digital maps and dashboards, so every community knows each corner of the place it calls home.</p>
+          <div class="mods"><a class="mod-link" href="https://here.tidemap.live/" target="_blank" rel="noopener" title="Open Tidemap Field"><span>Tidemap Field ↗</span></a><span>Tidemap Data</span><span>Tidemap Maps</span><span>Tidemap Operations</span></div>
+          <p class="note">Pilots are now open to wards, communes and special zones. Data belongs to the local authority, is stored in Vietnam and can be exported in open formats.</p>
         </div>
         <dl class="kv">
-          <dt>Mã số thuế</dt><dd>0318561374</dd>
-          <dt>Trụ sở</dt><dd>L18-11-13, Tầng 18, Tòa nhà Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Sài Gòn, TP. Hồ Chí Minh</dd>
+          <dt>Tax code</dt><dd>0318561374</dd>
+          <dt>Head office</dt><dd>L18-11-13, 18th Floor, Vincom Center Dong Khoi, 72 Le Thanh Ton Street, Saigon Ward, Ho Chi Minh City, Vietnam</dd>
           <dt>Email</dt><dd><a id="tm-mail-show" href="mailto:contact@olym3.com">contact@olym3.com</a></dd>
           <dt>Website</dt><dd><a href="https://www.olym3.com" target="_blank" rel="noopener">olym3.com</a>, <a href="https://tidemap.live" target="_blank" rel="noopener">tidemap.live</a></dd>
         </dl>
       </div>
 
       <form id="tm-form" novalidate>
-        <div class="form-title">Đăng ký hợp tác</div>
+        <div class="form-title">Partner registration</div>
         <div class="full">
-          <label id="tm-type-l">Bạn đại diện cho</label>
+          <label id="tm-type-l">You represent a</label>
           <div class="seg" role="radiogroup" aria-labelledby="tm-type-l">
-            <label><input type="radio" name="type" value="Phường/xã/đặc khu" data-k="ward" checked><span>Phường, xã, đặc khu</span></label>
-            <label><input type="radio" name="type" value="Nhà trường" data-k="school"><span>Nhà trường</span></label>
-            <label><input type="radio" name="type" value="Doanh nghiệp" data-k="biz"><span>Doanh nghiệp</span></label>
+            <label><input type="radio" name="type" value="Phường/xã/đặc khu" data-k="ward" checked><span>Local authority</span></label>
+            <label><input type="radio" name="type" value="Nhà trường" data-k="school"><span>School</span></label>
+            <label><input type="radio" name="type" value="Doanh nghiệp" data-k="biz"><span>Business</span></label>
           </div>
         </div>
-        <label class="full">Tên đơn vị *<input name="org" required placeholder="VD: UBND xã …" autocomplete="organization"></label>
-        <label>Tỉnh, thành phố *<input name="province" required list="tm-provinces" placeholder="Chọn hoặc nhập"></label>
-        <label>Người liên hệ *<input name="name" required autocomplete="name"></label>
-        <label>Chức vụ<input name="role" autocomplete="organization-title"></label>
+        <label class="full">Organization name *<input name="org" required placeholder="E.g. People’s Committee of …" autocomplete="organization"></label>
+        <label>Province or city *<input name="province" required list="tm-provinces" placeholder="Select or type"></label>
+        <label>Contact person *<input name="name" required autocomplete="name"></label>
+        <label>Job title<input name="role" autocomplete="organization-title"></label>
         <label>Email *<input name="email" type="email" required autocomplete="email"></label>
-        <label class="full">Điện thoại<input name="phone" type="tel" autocomplete="tel"></label>
+        <label class="full">Phone<input name="phone" type="tel" autocomplete="tel"></label>
         <datalist id="tm-provinces"></datalist>
         <div class="full">
-          <label>Quan tâm đến</label>
+          <label>Interested in</label>
           <div class="checks" id="tm-interests"></div>
         </div>
-        <label class="full">Lời nhắn<textarea name="msg" rows="3" placeholder="Địa bàn, mong muốn hoặc ý tưởng hợp tác"></textarea></label>
+        <label class="full">Message<textarea name="msg" rows="3" placeholder="Your area, goals or partnership ideas"></textarea></label>
         <div class="form-foot">
-          <span class="note-s">Thông tin chỉ dùng để liên hệ hợp tác, theo Luật Bảo vệ dữ liệu cá nhân.</span>
-          <button class="btn btn-sea" type="submit">Gửi đăng ký</button>
+          <span class="note-s">Used only to contact you about partnership, under Vietnam’s Law on Personal Data Protection.</span>
+          <button class="btn btn-sea" type="submit">Submit registration</button>
         </div>
         <div class="ok" id="tm-ok" role="status"></div>
       </form>
@@ -574,16 +607,16 @@
   <section class="sec" id="tm-faq">
     <div class="wrap faq-in">
       <div>
-        <h2>Câu hỏi thường gặp</h2>
-        <p class="lead">Chưa thấy câu trả lời bạn cần? Gửi email tới <a href="mailto:contact@olym3.com">contact@olym3.com</a>.</p>
+        <h2>Frequently asked questions</h2>
+        <p class="lead">Can’t find the answer you need? Email <a href="mailto:contact@olym3.com">contact@olym3.com</a>.</p>
       </div>
       <div>
-        <details><summary>Phường, xã, đặc khu có phải chi ngân sách không?</summary><p>Hợp tác triển khai theo thỏa thuận khung, không làm phát sinh nghĩa vụ ngân sách. Các nội dung có kinh phí (nếu có) được thống nhất riêng theo quy định.</p></details>
-        <details><summary>Xã vùng sâu, vùng xa, mạng yếu có dùng được không?</summary><p>Tidemap được thiết kế nhẹ, chạy trên điện thoại phổ thông và trình duyệt; thông báo quan trọng có thể gửi qua Zalo, tin nhắn và loa truyền thanh của xã.</p></details>
-        <details><summary>Địa phương ít dữ liệu có tham gia được không?</summary><p>Được. Chỉ cần thông tin cơ bản như trụ sở, trường, trạm y tế, chợ, lễ hội; Tidemap và sinh viên tình nguyện sẽ cùng địa phương bổ sung dần.</p></details>
-        <details><summary>Dữ liệu của Nhà nước được sử dụng thế nào?</summary><p>Chỉ dùng đúng mục đích, phạm vi được cơ quan quản lý chấp thuận; không chuyển giao cho bên thứ ba; ghi rõ nguồn trên bản đồ. Dữ liệu do Tidemap thu thập được chia sẻ ngược cho chính quyền.</p></details>
-        <details><summary>Ý kiến và hình ảnh của người dân có được bảo vệ?</summary><p>Có. Vị trí chỉ thu thập khi người dùng đồng ý; khuôn mặt và biển số xe được làm mờ tự động; dữ liệu cá nhân được xử lý theo Luật Bảo vệ dữ liệu cá nhân năm 2025.</p></details>
-        <details><summary>Tidemap còn cảnh báo triều cường, thiên tai không?</summary><p>Có. Cảnh báo bão, lũ, triều cường, sạt lở thuộc lĩnh vực Môi trường &amp; thiên tai, bên cạnh thời tiết, không khí và lịch thời vụ.</p></details>
+        <details><summary>Do wards, communes and special zones have to spend from their budget?</summary><p>Partnerships run under a framework agreement and create no budget obligation. Any items that do involve funding are agreed separately in line with regulations.</p></details>
+        <details><summary>Does it work in remote communes with a weak connection?</summary><p>Tidemap is designed to be light and runs in the browser on ordinary phones. Important notices can also go out via Zalo, text message and the commune’s loudspeakers.</p></details>
+        <details><summary>Can we join if we have little data?</summary><p>Yes. Basic information such as offices, schools, health stations, markets and festivals is enough. Tidemap and student volunteers will help you add more over time.</p></details>
+        <details><summary>How is government data used?</summary><p>Only for the purposes and scope approved by the responsible authority. It is never passed to third parties, and its source is credited on the map. Data collected by Tidemap is shared back with government.</p></details>
+        <details><summary>Are residents’ feedback and photos protected?</summary><p>Yes. Location is collected only with the user’s consent, faces and license plates are blurred automatically, and personal data is processed under the 2025 Law on Personal Data Protection.</p></details>
+        <details><summary>Does Tidemap still warn about high tides and natural disasters?</summary><p>Yes. Storm, flood, high tide and landslide alerts are part of the Environment &amp; natural disasters topic, alongside weather, air quality and the crop calendar.</p></details>
       </div>
     </div>
   </section>
@@ -593,37 +626,48 @@
     <div class="wrap">
       <div class="ftr-top">
         <div>
-          <a class="brand" href="#tm-top" aria-label="Tidemap by OLYM3 – về đầu trang">
-            <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#06D6A0"/><path d="M17 6.5c-4.4 0-8 3.4-8 7.8 0 5.6 8 13.2 8 13.2s8-7.6 8-13.2c0-4.4-3.6-7.8-8-7.8z" fill="#073B4C"/><path d="M11.4 15.2c1.9-1.2 3.7-1.2 5.6 0s3.7 1.2 5.6 0" fill="none" stroke="#06D6A0" stroke-width="2" stroke-linecap="round"/></svg>
-            <span class="brand-word">Tidemap</span><span class="brand-by">by OLYM3</span>
+          <a class="brand" href="#tm-top" aria-label="Tidemap Live Vietnam by OLYM3 – back to top">
+            <img class="brand-logo" src="brand/tidemap-live-vn_horizontal_dark.svg" alt="Tidemap Live Vietnam" width="187" height="58">
+            <span class="brand-by">by OLYM3</span>
           </a>
-          <p class="ftr-tag">Bản đồ sống của mọi phường, xã, đặc khu Việt Nam.</p>
+          <p class="ftr-tag">The living map of every ward, commune and special zone in Vietnam.</p>
+          <ul class="social" aria-label="Tidemap on social media and email">
+            <li><a href="https://www.linkedin.com/company/tidemap-live" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z" fill="currentColor"/></svg></a></li>
+            <li><a href="https://www.facebook.com/tidemap.live" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z" fill="currentColor"/></svg></a></li>
+            <li><a href="https://x.com/TideMapLive" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z" fill="currentColor"/></svg></a></li>
+            <li><a href="https://github.com/tidemaplive" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3" fill="currentColor"/></svg></a></li>
+            <li><a href="mailto:use@tidemap.live" aria-label="Email use@tidemap.live" title="Email use@tidemap.live"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ul>
         </div>
         <div>
-          <h4>Sản phẩm</h4>
-          <ul><li>Tidemap Thực địa</li><li>Tidemap Dữ liệu</li><li>Tidemap Bản đồ</li><li>Tidemap Điều hành</li></ul>
+          <h4>Products</h4>
+          <ul><li><a href="https://here.tidemap.live/" target="_blank" rel="noopener">Tidemap Field</a></li><li>Tidemap Data</li><li>Tidemap Maps</li><li>Tidemap Operations</li></ul>
         </div>
         <div>
-          <h4>Hợp tác</h4>
-          <ul><li><a href="#tm-tracks" data-go="ward">Phường, xã, đặc khu</a></li><li><a href="#tm-tracks" data-go="school">Nhà trường</a></li><li><a href="#tm-tracks" data-go="biz">Doanh nghiệp</a></li><li><a href="#tm-faq">Hỏi đáp</a></li></ul>
+          <h4>Partners</h4>
+          <ul><li><a href="#tm-tracks" data-go="ward">Wards, communes, special zones</a></li><li><a href="#tm-tracks" data-go="school">Schools</a></li><li><a href="#tm-tracks" data-go="biz">Businesses</a></li><li><a href="#tm-faq">FAQ</a></li></ul>
         </div>
         <div>
-          <h4>Công ty TNHH OLYM3</h4>
+          <h4>OLYM3 Co., Ltd.</h4>
           <address>
-            <span>Mã số thuế 0318561374</span>
-            <span>L18-11-13, Tầng 18, Vincom Center Đồng Khởi, 72 Lê Thánh Tôn, Phường Sài Gòn, TP. Hồ Chí Minh</span>
+            <span>Tax code 0318561374</span>
+            <span>L18-11-13, 18th Floor, Vincom Center Dong Khoi, 72 Le Thanh Ton Street, Saigon Ward, Ho Chi Minh City, Vietnam</span>
             <a href="mailto:contact@olym3.com">contact@olym3.com</a>
           </address>
         </div>
       </div>
       <div class="ftr-bot">
-        <span>© 2026 Công ty TNHH OLYM3. Tidemap là thương hiệu của OLYM3.</span>
-        <span><a href="https://www.olym3.com" target="_blank" rel="noopener">olym3.com</a>&nbsp;&nbsp;/&nbsp;&nbsp;<a href="https://tidemap.live" target="_blank" rel="noopener">tidemap.live</a></span>
+        <span>© 2026 OLYM3 Co., Ltd. Tidemap is a trademark of OLYM3.</span>
+        <nav class="legal-links" aria-label="Policies and terms">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="mailto:use@tidemap.live">use@tidemap.live</a>
+        </nav>
       </div>
     </div>
   </footer>
 
-  <button class="totop" id="tm-totop" type="button" aria-label="Lên đầu trang" title="Lên đầu trang">
+  <button class="totop" id="tm-totop" type="button" aria-label="Back to top" title="Back to top">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 
@@ -652,6 +696,9 @@
   var root = document.getElementById("tm-partner");
   if(!root) return;
 
+  /* --- Chuyển ngôn ngữ EN/VI: giữ nguyên mục đang xem (#...) --- */
+  root.querySelectorAll(".lang a").forEach(function(a){ a.addEventListener("click", function(){ a.hash = window.location.hash; }); });
+
   /* --- Header: viền khi cuộn, menu trên điện thoại --- */
   var hdr = root.querySelector("#tm-hdr");
   if(hdr){
@@ -661,7 +708,7 @@
     burger.addEventListener("click", function(){
       var open = hdr.classList.toggle("open");
       burger.setAttribute("aria-expanded", open ? "true" : "false");
-      burger.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
     hdr.querySelectorAll(".nav a").forEach(function(a){ a.addEventListener("click", function(){ hdr.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }); });
   }
@@ -679,24 +726,24 @@
 
   /* --- Thẻ minh họa 3 loại địa bàn --- */
   var profiles = [
-    { title:"Phường đô thị", score:82, rows:[
-      ["🏛","Trung tâm phục vụ hành chính công","đang mở cửa","600 m"],
-      ["🎭","Sự kiện văn hóa cuối tuần","triển lãm, hòa nhạc, chợ phiên","3"],
-      ["💼","Việc làm trong 10 km","văn phòng, dịch vụ, khu công nghiệp","1.240"],
-      ["🚌","Trạm xe buýt, ga metro","đi bộ","5 phút"],
-      ["🌳","Công viên, sân chơi","có đường chạy bộ","450 m"] ]},
-    { title:"Xã nông thôn", score:74, rows:[
-      ["🌾","Giá lúa hôm nay","chợ đầu mối gần nhất","7.900 đ/kg"],
-      ["🌦","Mưa 3 ngày tới","phù hợp lịch thời vụ","Nhẹ"],
-      ["🏥","Trạm y tế xã","có bác sĩ trực","2 km"],
-      ["🏮","Lễ hội làng","đình làng, tháng Giêng","12 ngày"],
-      ["🛍","Sản phẩm OCOP của xã","đang giới thiệu","8"] ]},
-    { title:"Đặc khu biển đảo", score:79, rows:[
-      ["⛴","Tàu khách ra đảo","chuyến tiếp theo","14:30"],
-      ["🌊","Sóng, gió ngoài khơi","đủ điều kiện ra khơi","Cấp 3"],
-      ["🏖","Điểm du lịch, homestay","đang nhận khách","26"],
-      ["🏥","Trung tâm y tế đặc khu","cấp cứu 24/7","3 km"],
-      ["📶","Sóng di động, internet","tại khu dân cư","4G/5G"] ]}
+    { title:"Urban ward", score:82, rows:[
+      ["🏛","Public administration service center","open now","600 m"],
+      ["🎭","Weekend cultural events","exhibition, concert, fair","3"],
+      ["💼","Jobs within 10 km","offices, services, industrial parks","1,240"],
+      ["🚌","Bus stop, metro station","on foot","5 min"],
+      ["🌳","Park, playground","with a running track","450 m"] ]},
+    { title:"Rural commune", score:74, rows:[
+      ["🌾","Rice price today","nearest wholesale market","7,900 VND/kg"],
+      ["🌦","Rain, next 3 days","fits the crop calendar","Light"],
+      ["🏥","Commune health station","doctor on duty","2 km"],
+      ["🏮","Village festival","communal house, first lunar month","12 days"],
+      ["🛍","Commune OCOP products","now featured","8"] ]},
+    { title:"Island zone", score:79, rows:[
+      ["⛴","Passenger ferry to the island","next departure","14:30"],
+      ["🌊","Offshore wind and waves","safe to head out","Force 3"],
+      ["🏖","Attractions, homestays","welcoming guests","26"],
+      ["🏥","Special zone medical center","24/7 emergency care","3 km"],
+      ["📶","Mobile signal, internet","in residential areas","4G/5G"] ]}
   ];
   var rowsEl = root.querySelector("#tm-rows"), titleEl = root.querySelector("#tm-prof-title"),
       scoreEl = root.querySelector("#tm-score"), arc = root.querySelector("#tm-arc"), cur = 0, timer;
@@ -722,18 +769,19 @@
   root.querySelector("#tm-provinces").innerHTML = provinces.map(function(p){ return '<option value="'+p+'">'; }).join("");
 
   /* --- Tab quyền lợi & form --- */
+  /* [giá trị gửi về Google Form (giữ tiếng Việt để dữ liệu đồng nhất), nhãn hiển thị] */
   var interests = {
-    ward:   ["Trang sống của địa phương","Thông báo đến người dân","Ý kiến, phản ánh","Quảng bá OCOP, du lịch","Chỉ số chất lượng sống"],
-    school: ["Thực tập, đồ án","Đề tài nghiên cứu","Cuộc thi, khởi nghiệp","Học bổng","Đại sứ quê hương"],
-    biz:    ["Hiện diện trên trang địa phương","Tuyển dụng","Báo cáo vị trí","API, widget dữ liệu","Tài trợ cộng đồng"]
+    ward:   [["Trang sống của địa phương","Local live page"],["Thông báo đến người dân","Notices to residents"],["Ý kiến, phản ánh","Feedback and reports"],["Quảng bá OCOP, du lịch","OCOP and tourism promotion"],["Chỉ số chất lượng sống","Quality of life index"]],
+    school: [["Thực tập, đồ án","Internships, projects"],["Đề tài nghiên cứu","Research topics"],["Cuộc thi, khởi nghiệp","Competitions, startups"],["Học bổng","Scholarships"],["Đại sứ quê hương","Hometown ambassadors"]],
+    biz:    [["Hiện diện trên trang địa phương","Presence on local pages"],["Tuyển dụng","Hiring"],["Báo cáo vị trí","Location reports"],["API, widget dữ liệu","Data APIs, widgets"],["Tài trợ cộng đồng","Community sponsorship"]]
   };
   var box = root.querySelector("#tm-interests");
   function renderInterests(k){
     box.innerHTML = "";
     interests[k].forEach(function(t){
       var l = document.createElement("label"), c = document.createElement("input");
-      c.type = "checkbox"; c.name = "interest"; c.value = t;
-      l.appendChild(c); l.appendChild(document.createTextNode(t)); box.appendChild(l);
+      c.type = "checkbox"; c.name = "interest"; c.value = t[0];
+      l.appendChild(c); l.appendChild(document.createTextNode(t[1])); box.appendChild(l);
     });
   }
   function showTab(k){
@@ -755,7 +803,7 @@
       var v = i.value.trim(), valid = v && (i.type !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
       i.style.borderColor = valid ? "" : "#E4572E"; i.setAttribute("aria-invalid", valid ? "false" : "true"); if(!valid && !bad) bad = i;
     });
-    if(bad){ ok.textContent = "Điền các ô có dấu * và kiểm tra lại email để gửi đăng ký."; ok.style.display = "block"; bad.focus(); return; }
+    if(bad){ ok.textContent = "Fill in the fields marked * and check your email address to submit."; ok.style.display = "block"; bad.focus(); return; }
     var fd = new FormData(form), data = {};
     fd.forEach(function(v,k){ data[k] = data[k] ? data[k] + "; " + v : v; });
     function done(msg){ ok.textContent = msg; ok.style.display = "block"; }
@@ -763,16 +811,16 @@
     if(GF){
       var body = new URLSearchParams();
       Object.keys(GF.map).forEach(function(k){ body.append(GF.map[k], data[k] || ""); });
-      btn.disabled = true; btn.textContent = "Đang gửi…";
+      btn.disabled = true; btn.textContent = "Submitting…";
       fetch(GF.action, { method:"POST", mode:"no-cors", body: body })
-        .then(function(){ form.reset(); pickType("ward"); done("Đã gửi đăng ký. Đội ngũ OLYM3 sẽ liên hệ trong 2 ngày làm việc."); })
-        .catch(function(){ done("Chưa gửi được do lỗi mạng. Thử lại, hoặc email tới " + EMAIL + "."); })
-        .then(function(){ btn.disabled = false; btn.textContent = "Gửi đăng ký"; });
+        .then(function(){ form.reset(); pickType("ward"); done("Registration sent. The OLYM3 team will contact you within 2 working days."); })
+        .catch(function(){ done("Could not send because of a network error. Try again, or email " + EMAIL + "."); })
+        .then(function(){ btn.disabled = false; btn.textContent = "Submit registration"; });
     } else {
-      var text = "Loại đối tác: " + data.type + "\nĐơn vị: " + data.org + "\nTỉnh, thành phố: " + data.province + "\nNgười liên hệ: " + data.name + (data.role ? " – " + data.role : "") +
-        "\nEmail: " + data.email + "\nĐiện thoại: " + (data.phone || "") + "\nQuan tâm: " + (data.interest || "") + "\n\n" + (data.msg || "");
-      window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Đăng ký hợp tác Tidemap – " + data.org) + "&body=" + encodeURIComponent(text);
-      done("Ứng dụng email đã mở với nội dung soạn sẵn. Bấm Gửi trong email để hoàn tất.");
+      var text = "Partner type: " + data.type + "\nOrganization: " + data.org + "\nProvince or city: " + data.province + "\nContact person: " + data.name + (data.role ? " – " + data.role : "") +
+        "\nEmail: " + data.email + "\nPhone: " + (data.phone || "") + "\nInterests: " + (data.interest || "") + "\n\n" + (data.msg || "");
+      window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Tidemap partner registration – " + data.org) + "&body=" + encodeURIComponent(text);
+      done("Your email app has opened with a prepared message. Press Send there to finish.");
     }
   });
 })();
