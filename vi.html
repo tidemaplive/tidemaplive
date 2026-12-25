@@ -317,6 +317,21 @@
 @media (min-width:1021px) and (max-width:1160px){#tm-partner .hdr .brand-by{display:none}#tm-partner .hdr-in{gap:14px}#tm-partner .nav{gap:0}#tm-partner .nav a{padding:8px 9px;white-space:nowrap}#tm-partner .hdr .btn{white-space:nowrap;padding:0 16px}}
 @media (max-width:1020px){#tm-partner .hdr-in{gap:12px}#tm-partner .lang{margin-left:auto}#tm-partner .burger{margin-left:0;flex:none}}
 @media (max-width:350px){#tm-partner .hdr-in{gap:8px}#tm-partner .lang a{min-width:32px;padding:0 5px}#tm-partner .doc .tbl{overflow-wrap:anywhere}}
+
+/* ---------- PROPOSAL DOWNLOADS ---------- */
+#tm-partner .dl{margin-top:32px;padding:22px;border-radius:22px;background:var(--foam);color:var(--sea)}
+#tm-partner .dl h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--sea)}
+#tm-partner .dl>p{margin:4px 0 0;font-size:14px;color:var(--sea)}
+#tm-partner .dl ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+#tm-partner .dl a{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 12px 10px 18px;border-radius:14px;background:#fff;color:var(--sea);text-decoration:none;transition:background .15s,color .15s}
+#tm-partner .dl a span{flex:1;min-width:0}
+#tm-partner .dl b{display:block;font-size:16px;line-height:1.35}
+#tm-partner .dl small{display:block;font-size:13px;color:var(--muted)}
+#tm-partner .dl svg{flex:none;width:42px;height:42px;padding:10px;border-radius:50%;background:var(--sea);color:#fff}
+#tm-partner .dl a:hover{background:var(--sea);color:#fff}
+#tm-partner .dl a:hover small{color:#c6dde4}
+#tm-partner .dl a:hover svg{background:var(--foam);color:var(--sea)}
+#tm-partner .dl a:focus-visible{outline-color:var(--sea);border-radius:14px}
 </style>
 </head>
 <body style="margin:0">
@@ -553,8 +568,7 @@
     </svg>
     <div class="wrap join-in">
       <div>
-        <h2>Bắt đầu bằng một cuộc trao đổi 30 phút</h2>
-        <p class="join-lead">Để lại thông tin, đội ngũ OLYM3 sẽ liên hệ trong 2 ngày làm việc để giới thiệu chi tiết và gửi hồ sơ hợp tác phù hợp.</p>
+        <h2 style="max-width:none">Hẹn trao đổi 30 phút</h2>
         <div class="about">
           <div class="about-head">
             <img src="brand/tidemap-live_icon_on-dark.svg" alt="" width="48" height="48" style="border-radius:12px">
@@ -570,6 +584,15 @@
           <dt>Email</dt><dd><a id="tm-mail-show" href="mailto:contact@olym3.com">contact@olym3.com</a></dd>
           <dt>Website</dt><dd><a href="https://www.olym3.com" target="_blank" rel="noopener">olym3.com</a>, <a href="https://tidemap.live" target="_blank" rel="noopener">tidemap.live</a></dd>
         </dl>
+        <div class="dl" id="tm-proposals">
+          <h3>Tải hồ sơ đề xuất hợp tác</h3>
+          <p>Chọn bản dành cho đơn vị của bạn.</p>
+          <ul>
+            <li><a href="proposal/Tidemap_Local_Proposal.docx" download><span><b>Dành cho phường, xã, đặc khu</b><small>Word, 7 trang, kèm dự thảo thỏa thuận</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a></li>
+            <li><a href="proposal/Tidemap_School_Proposal.docx" download><span><b>Dành cho nhà trường</b><small>Word, 7 trang, kèm dự thảo thỏa thuận</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a></li>
+            <li><a href="proposal/Tidemap_Business_Proposal.docx" download><span><b>Dành cho doanh nghiệp</b><small>Word, 7 trang, kèm dự thảo thỏa thuận</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a></li>
+          </ul>
+        </div>
       </div>
 
       <form id="tm-form" novalidate>
